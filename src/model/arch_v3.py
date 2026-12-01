@@ -269,6 +269,15 @@ PRESETS = {
                               head="dense", head_dim=160, context=0),
     "small": V3Config(name="small", blocks=8, filters=56, expand=3, kernel=5,
                       head="bilinear", head_dim=40, context=1),
+    # Variantes de criblage à l'échelle small. Le bloc à goulot inversé paie la
+    # convolution profonde ~2× par opération : un tronc classique moins profond tient
+    # le même budget de millisecondes avec un peu plus d'opérations comptées.
+    # Mesuré sur un cœur du VPS : small 0,65 ms (11,06 M op), small_res3 0,48 ms
+    # (11,54 M), small_res4 0,56 ms (15,16 M).
+    "small_res3": V3Config(name="small_res3", blocks=3, filters=56, expand=1, kernel=3,
+                           head="bilinear", head_dim=40, block="res", context=1),
+    "small_res4": V3Config(name="small_res4", blocks=4, filters=56, expand=1, kernel=3,
+                           head="bilinear", head_dim=40, block="res", context=1),
     "medium": V3Config(name="medium", blocks=9, filters=72, expand=3, kernel=5,
                        head="bilinear", head_dim=48, context=1),
     "large": V3Config(name="large", blocks=12, filters=112, expand=4, kernel=5,
