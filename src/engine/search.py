@@ -64,6 +64,7 @@ class TimeBudget:
     """Répartition prudente du temps : ~1/25 du temps restant + moitié de l'incrément."""
 
     MIN_MOVE_TIME = 0.03      # jamais moins de 30 ms de recherche
+    EMERGENCY_TIME = 0.05     # horloge à zéro : un coup légal, tout de suite
     SAFETY = 0.85             # marge pour la latence réseau/lichess
 
     def __init__(self):
@@ -77,14 +78,18 @@ class TimeBudget:
             return max(movetime / 1000.0 * self.SAFETY, 0.001)
 
         if turn == chess.WHITE:
-            our_time = params.get("wtime") or 0
+            our_time = params.get("wtime")
             our_inc = params.get("winc") or 0
         else:
-            our_time = params.get("btime") or 0
+            our_time = params.get("btime")
             our_inc = params.get("binc") or 0
 
-        if our_time <= 0:
+        # Pas d'horloge dans le `go` : budget par défaut.
+        if our_time is None:
             return 1.0
+        # Horloge épuisée : jouer immédiatement, jamais une seconde pleine.
+        if our_time <= 0:
+            return self.EMERGENCY_TIME
 
         rest = our_time / 1000.0
         inc = our_inc / 1000.0
@@ -106,12 +111,15 @@ class TimeBudget:
 class Search:
     """Pilote une recherche MCTS mono-thread avec arrêt externe (UCI)."""
 
+    PONDERHIT_LATENCY_MS = 100   # latence entre le coup adverse et le ponderhit
+
     def __init__(self, net: Optional[NetWrapper], threads: int = 1, syzygy_path: Optional[str] = None):
         self.evaluator = NetEvaluator(net) if net is not None else None
         self.mcts = MCTS(self.evaluator, dirichlet_epsilon=0.0) if self.evaluator else None
         self.stop_event = threading.Event()
         self.thread: Optional[threading.Thread] = None
         self.budget = TimeBudget()
+        self._go_params: dict = {}
         self.board: Optional[chess.Board] = None
         self.threads = threads
         self.tb_hits = 0
@@ -243,6 +251,9 @@ class Search:
         self.board = board.copy(stack=True)
         self.budget.is_pondering = bool(params.get("ponder"))
         self.budget.timer_start = perf_counter()
+        # Horloge du dernier `go` : indispensable au ponderhit, où le `go` d'origine
+        # n'est plus disponible.
+        self._go_params = dict(params)
         self.budget.allocated_time = (
             float("inf") if self.budget.is_pondering
             else self.budget.allocate(params, board.turn)
@@ -264,11 +275,21 @@ class Search:
             self.thread.join()
 
     def ponderhit(self):
-        if self.budget.is_pondering:
-            self.budget.is_pondering = False
-            self.budget.timer_start = perf_counter()
-            if self.board is not None:
-                # Recalcule un budget normal pour la position pondérée.
-                self.budget.allocated_time = max(
-                    self.budget.allocate({"wtime": 60000, "winc": 0}, self.board.turn), 0.05
-                )
+        if not self.budget.is_pondering:
+            return
+        self.budget.is_pondering = False
+        self.budget.timer_start = perf_counter()
+        # Pendant le ponder, c'est l'horloge de l'adversaire qui tourne : notre temps
+        # restant est celui du `go ponder`, moins la latence du coup adverse. Utiliser
+        # une horloge en dur (60 s) faisait réfléchir 2,4 s même avec 2 s au compteur.
+        params = dict(self._go_params)
+        for key in ("wtime", "btime"):
+            if params.get(key) is not None:
+                params[key] = max(params[key] - self.PONDERHIT_LATENCY_MS, 1)
+        board = self.board
+        if board is None:
+            self.budget.allocated_time = self.budget.MIN_MOVE_TIME
+            return
+        self.budget.allocated_time = max(
+            self.budget.allocate(params, board.turn), self.budget.MIN_MOVE_TIME
+        )
