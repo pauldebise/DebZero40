@@ -210,6 +210,7 @@ def train_epoch(
     mlh_scale: float = 100.0,
     amp: bool = False,
     max_batches: Optional[int] = None,
+    step_scheduler=None,
 ) -> Dict[str, Any]:
     """Une époque d'entraînement. Retourne les métriques moyennées."""
     model.train()
@@ -244,6 +245,8 @@ def train_epoch(
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
+        if step_scheduler is not None:
+            step_scheduler.step()
 
         n = int(x.shape[0])
         metrics["loss"] += float(loss.detach()) * n
@@ -346,6 +349,18 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch", type=int, default=1024)
     parser.add_argument("--lr", type=float, default=3e-3)
+    parser.add_argument("--weight-decay", type=float, default=0.01)
+    parser.add_argument(
+        "--no-decay-bias-bn",
+        action="store_true",
+        help="exclut les paramètres 1D (biais, BatchNorm) du weight decay AdamW",
+    )
+    parser.add_argument(
+        "--warmup-epochs",
+        type=float,
+        default=0.0,
+        help="durée du warmup linéaire en époques (si > 0, active un cosine par pas)",
+    )
     parser.add_argument("--amp", action="store_true", help="précision mixte (CUDA uniquement)")
     parser.add_argument("--out", default=os.path.join("runs", "base"), help="répertoire de sortie")
     parser.add_argument("--workers", type=int, default=4)
@@ -475,10 +490,35 @@ def main(argv=None) -> int:
                 f"variante v2 inconnue : {args.variant!r} (connues : {sorted(VARIANT_SPECS)})"
             )
         model = build_net(args.variant, planes=17).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
-        optimizer, T_max=max(1, args.epochs)
-    )
+    if args.no_decay_bias_bn:
+        decay = [p for p in model.parameters() if p.requires_grad and p.ndim >= 2]
+        no_decay = [p for p in model.parameters() if p.requires_grad and p.ndim < 2]
+        param_groups = [
+            {"params": decay, "weight_decay": args.weight_decay},
+            {"params": no_decay, "weight_decay": 0.0},
+        ]
+    else:
+        param_groups = model.parameters()
+    optimizer = torch.optim.AdamW(param_groups, lr=args.lr, weight_decay=args.weight_decay)
+
+    use_step_scheduler = args.warmup_epochs > 0.0
+    if use_step_scheduler:
+        steps_per_epoch = max(1, len(train_loader))
+        total_steps = max(1, int(args.epochs * steps_per_epoch))
+        warmup_steps = max(1, int(args.warmup_epochs * steps_per_epoch))
+        min_ratio = 0.01
+
+        def _lr_lambda(step: int) -> float:
+            if step < warmup_steps:
+                return 0.05 + 0.95 * (step / warmup_steps)
+            progress = min(1.0, (step - warmup_steps) / max(1, total_steps - warmup_steps))
+            return min_ratio + 0.5 * (1.0 - min_ratio) * (1.0 + math.cos(math.pi * progress))
+
+        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, _lr_lambda)
+    else:
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=max(1, args.epochs)
+        )
     scaler = make_grad_scaler(device, amp)
 
     start_epoch = 0
@@ -516,6 +556,7 @@ def main(argv=None) -> int:
             model, train_loader, optimizer, scaler, device,
             wdl_weight=args.wdl_weight, mlh_weight=args.mlh_weight,
             mlh_scale=args.mlh_scale, amp=amp, max_batches=max_batches,
+            step_scheduler=scheduler if use_step_scheduler else None,
         )
 
         if val_loader is not None:
@@ -543,7 +584,8 @@ def main(argv=None) -> int:
             selection_loss = train_metrics["loss"]
             val_txt = ""
 
-        scheduler.step()
+        if not use_step_scheduler:
+            scheduler.step()
         lr = optimizer.param_groups[0]["lr"]
         elapsed = time.time() - t0
         print(

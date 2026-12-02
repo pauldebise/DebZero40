@@ -1,0 +1,88 @@
+{
+  "winner": {
+    "tag": "T6_wdl1",
+    "epoch": 4,
+    "top1": 0.402908,
+    "wdl_acc": 0.836048,
+    "policy_loss": 2.254577877441406,
+    "wdl_loss": 0.7428812329025268,
+    "combined": 0.820932,
+    "lr": "3e-3",
+    "wdl": "1.0",
+    "extra": "--warmup-epochs 0.5 --no-decay-bias-bn"
+  },
+  "all": [
+    {
+      "tag": "T6_wdl1",
+      "epoch": 4,
+      "top1": 0.402908,
+      "wdl_acc": 0.836048,
+      "policy_loss": 2.254577877441406,
+      "wdl_loss": 0.7428812329025268,
+      "combined": 0.820932,
+      "lr": "3e-3",
+      "wdl": "1.0",
+      "extra": "--warmup-epochs 0.5 --no-decay-bias-bn"
+    },
+    {
+      "tag": "T3_warm_lr3",
+      "epoch": 4,
+      "top1": 0.390988,
+      "wdl_acc": 0.844888,
+      "policy_loss": 2.2876041833496092,
+      "wdl_loss": 0.7253791980895996,
+      "combined": 0.8134319999999999,
+      "lr": "3e-3",
+      "wdl": "1.5",
+      "extra": "--warmup-epochs 0.5 --no-decay-bias-bn"
+    },
+    {
+      "tag": "T5_lr45",
+      "epoch": 4,
+      "top1": 0.393064,
+      "wdl_acc": 0.83838,
+      "policy_loss": 2.282835636062622,
+      "wdl_loss": 0.7383357953605652,
+      "combined": 0.812254,
+      "lr": "4.5e-3",
+      "wdl": "1.5",
+      "extra": "--warmup-epochs 0.5 --no-decay-bias-bn"
+    },
+    {
+      "tag": "T4_lr2",
+      "epoch": 4,
+      "top1": 0.38756,
+      "wdl_acc": 0.833332,
+      "policy_loss": 2.297020693557739,
+      "wdl_loss": 0.7517957919197082,
+      "combined": 0.804226,
+      "lr": "2e-3",
+      "wdl": "1.5",
+      "extra": "--warmup-epochs 0.5 --no-decay-bias-bn"
+    },
+    {
+      "tag": "T1_base_v1",
+      "epoch": 4,
+      "top1": 0.382812,
+      "wdl_acc": 0.777532,
+      "policy_loss": 2.2964591538848875,
+      "wdl_loss": 0.9294160738487244,
+      "combined": 0.771578,
+      "lr": "3e-3",
+      "wdl": "1.5",
+      "extra": ""
+    },
+    {
+      "tag": "T2_arch_v2",
+      "epoch": 4,
+      "top1": 0.37288,
+      "wdl_acc": 0.77502,
+      "policy_loss": 2.3405552165222168,
+      "wdl_loss": 0.9256972625923157,
+      "combined": 0.76039,
+      "lr": "3e-3",
+      "wdl": "1.5",
+      "extra": ""
+    }
+  ]
+}

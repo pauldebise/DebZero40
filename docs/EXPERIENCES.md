@@ -22,10 +22,12 @@ Règles :
 | 26/11 | duel de vérification moteur ancien/nouveau, 200 parties, même réseau (dont un premier pod raté, image sans SSH) | 1,70 $ | 59,5 % [+67 Elo, IC +27/+108], mais 8 % de nœuds en plus seulement et score inversement corrélé à l'avantage de nœuds | gain réel ~+10 Elo ; le duel à 350 nœuds/coup est trop bruité pour trancher, ne pas refaire à cette taille |
 | 27/11 | model soup best/last (α = 0,5) et audit de calibration WDL, 250 k positions de validation (pod CPU de récupération des checkpoints) | ~0,01 $ | top-1 43,42 %, WDL 0,740, exactitude WDL 84,88 %, Brier 0,0835 | domine strictement `last` sur les six métriques ; à valider en duel avant déploiement |
 | 27-28/11 | run clean `nano_ib48` : cible MLH, filtre `--min-visits 100`, sélection combinée, 16 époques | 1,94 $ (calcul) + 7,03 $ de pod resté inactif après la fin | top-1 validation 42,98 %, WDL 85,71 %, MAE MLH 51 plies ; époque 16 retenue (0,6441) | pas de gain mesurable sur la validation contre le run du 26/11 ; évaluation externe encore nécessaire. Le pod aurait dû être supprimé à 02 h 00, pas à 12 h 11 |
+| 01/12 | criblage v3 « small » : `small` / `small_res3` / `small_res4`, 2 époques, 2 graines, 3 tars test80 (pod A40, 70 min) | 0,69 $ (70 min à 0,59 $/h) | top-1 32,91 / 32,47 / 32,43 % ; perte politique 2,4490 / 2,4643 / 2,4742 ; 0,654 / 0,477 / 0,562 ms sur le VPS, soit 831 / 974 / 899 nps | aucune variante ne dépasse `nano_ib48` (32,9 %, 990 nps) : l'écart entre variantes (≤ 0,48 pt) est plus petit que l'écart entre graines (1,0 à 1,9 pt). À budget court la taille ne paie pas ; si l'échelle small est tentée quand même, c'est `small_res3` |
+| 02/12 | criblage « small v2 » : tuning 6 runs (5 M, 4 époques) + 6 architectures (10 M, 4 époques) + 2e graine sur les 2 finalistes, pod A40 4 h 35 | 2,85 $ (dont 0,13 $ de deux pods créés puis supprimés sans port SSH) | tuning : `wdl_weight 1,0` + warmup 0,5 + AdamW propre retenu (40,29 % top-1) ; criblage : res8_64 43,69 %, res6_64 43,03 %, res6_56 42,43 %, res5_64 42,39 %, ib6_64 40,64 %, nano_ib48 38,71 % ; 2e graine : res8 42,42 %, res6 42,02 % | la tête de valeur à 8 canaux + contexte global au milieu valent **+2,0 pt de top-1 et +6,0 pt de WDL** à budget égal (témoin 1 canal : 38,28 %/77,75 %) ; res8_64 devant sur les deux graines mais l'écart (0,53 pt) reste sous le bruit de graine (1,0 à 1,3 pt) ; res8_64 retenu pour le run final, res6_64 documenté comme alternative à −23 % de latence |
 
 ## Ce que ça a coûté jusqu'ici
 
-Environ **16,3 $** de calcul GPU, pour un réseau qui bat la production de 215 Elo — dont
+Environ **19,9 $** de calcul GPU, pour un réseau qui bat la production de 215 Elo — dont
 **7,03 $ perdus** par un pod laissé allumé dix heures après la fin du run clean. Ce poste
 inutile représente presque la moitié de la dépense : le chien de garde qui supprime un pod
 inactif n'est pas une option.
@@ -39,3 +41,8 @@ criblage à deux graines) qui a évité d'entraîner trois architectures perdant
 - **Cribler sur une seule graine** : l'écart entre graines (1,8 point de top-1) est du même
   ordre que l'écart entre architectures. Deux graines minimum, sinon on choisit au hasard.
 - **Comparer en nœuds égaux** : c'est le temps qui compte pour un bot en ligne.
+- **Rapatrier un criblage sans ses checkpoints** : le 02/12, l'archive automatique a pris les
+  `history.jsonl` en excluant `*.pt`, puis le pod a été supprimé — les poids du criblage étaient
+  perdus, donc impossible d'exporter l'ONNX et de faire l'évaluation externe gratuite qui aurait
+  tranché entre deux variantes. Un `best.pt` de 0,7 M paramètres pèse 2,7 Mo : l'inclure dans
+  l'archive et exporter l'ONNX **avant** de marquer le run terminé.

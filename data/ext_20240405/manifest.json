@@ -1,0 +1,32 @@
+{
+  "positions": 100000,
+  "shards": [
+    {
+      "file": "shard_00000.npz",
+      "positions": 50000
+    },
+    {
+      "file": "shard_00001.npz",
+      "positions": 50000
+    }
+  ],
+  "params": {
+    "tar": "/home/hermes/.hermes/cache/scratch/ext/ext.tar",
+    "out": "/home/hermes/projects/DebZero40/data/ext_20240405",
+    "shard_size": 50000,
+    "max_positions": 100000,
+    "min_visits": 100,
+    "min_ply": 0,
+    "has_plies_left": true
+  },
+  "date": "2026-12-02T03:57:24.966295+00:00",
+  "stats": {
+    "read": 100438,
+    "accepted": 100000,
+    "rejected": 438,
+    "filtered": 0,
+    "bad_version": 0,
+    "decode_errors": 0,
+    "acceptance_rate": 0.9956391007387642
+  }
+}

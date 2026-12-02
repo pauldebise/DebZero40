@@ -1,0 +1,17 @@
+=== PHASE 1 : TUNING (5M, 4 ep) ===
+  T6_wdl1          ep=4 top1=40.29% wdl=83.61% pol=2.2546 wdl_l=0.7429
+  T3_warm_lr3      ep=4 top1=39.10% wdl=84.49% pol=2.2876 wdl_l=0.7254
+  T5_lr45          ep=4 top1=39.31% wdl=83.84% pol=2.2828 wdl_l=0.7383
+  T4_lr2           ep=4 top1=38.76% wdl=83.33% pol=2.2970 wdl_l=0.7518
+  T1_base_v1       ep=4 top1=38.28% wdl=77.75% pol=2.2965 wdl_l=0.9294
+  T2_arch_v2       ep=4 top1=37.29% wdl=77.50% pol=2.3406 wdl_l=0.9257
+
+=== PHASE 2 & 3 : CRIBLAGE (10M, 4 ep) ===
+  S_small_res8_64_s42    ep=4 top1=43.69% wdl=85.02% pol=2.1728 wdl_l=0.7222
+  S_small_res6_64_s42    ep=4 top1=43.03% wdl=84.82% pol=2.1868 wdl_l=0.7232
+  S_small_res6_56_s42    ep=4 top1=42.43% wdl=85.53% pol=2.2010 wdl_l=0.7099
+  S_small_res5_64_s42    ep=4 top1=42.39% wdl=85.48% pol=2.2007 wdl_l=0.7116
+  S_small_res8_64_s101   ep=3 top1=42.42% wdl=84.91% pol=2.1838 wdl_l=0.7201
+  S_small_res6_64_s101   ep=3 top1=42.02% wdl=84.53% pol=2.2069 wdl_l=0.7272
+  S_small_ib6_64_s42     ep=4 top1=40.64% wdl=84.95% pol=2.2468 wdl_l=0.7180
+  S_nano_ib48_s42        ep=4 top1=38.71% wdl=83.84% pol=2.2979 wdl_l=0.7361

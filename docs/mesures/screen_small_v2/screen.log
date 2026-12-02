@@ -1,0 +1,793 @@
+=== 2026-12-02T13:21:44Z | 0. Environment check ===
+GPU: NVIDIA A40 torch: 2.4.1+cu124
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+=== 2026-12-02T13:21:55Z | 1. Download & convert 5 tars (10M positions) ===
+[t02] download training-run1-test80-20240402-0117.tar (2026-12-02T13:21:56Z)
+[t01] download training-run1-test80-20240402-0017.tar (2026-12-02T13:21:56Z)
+[t05] download training-run1-test80-20240402-0417.tar (2026-12-02T13:21:56Z)
+[t04] download training-run1-test80-20240402-0317.tar (2026-12-02T13:21:56Z)
+[t03] download training-run1-test80-20240402-0217.tar (2026-12-02T13:21:58Z)
+[t02] conversion (2026-12-02T13:34:33Z)
+[20,000 positions lues] 6,248 pos/s | acceptées 19,871 | rejetées 128
+[40,000 positions lues] 6,430 pos/s | acceptées 39,820 | rejetées 179
+[60,000 positions lues] 6,600 pos/s | acceptées 59,776 | rejetées 223
+[80,000 positions lues] 6,797 pos/s | acceptées 79,724 | rejetées 275
+[100,000 positions lues] 6,918 pos/s | acceptées 99,667 | rejetées 332
+[120,000 positions lues] 6,928 pos/s | acceptées 119,589 | rejetées 410
+[140,000 positions lues] 6,981 pos/s | acceptées 139,567 | rejetées 432
+[160,000 positions lues] 6,969 pos/s | acceptées 159,499 | rejetées 500
+[180,000 positions lues] 6,998 pos/s | acceptées 179,475 | rejetées 524
+[200,000 positions lues] 7,031 pos/s | acceptées 199,445 | rejetées 554
+[220,000 positions lues] 7,035 pos/s | acceptées 219,328 | rejetées 671
+[240,000 positions lues] 7,073 pos/s | acceptées 239,227 | rejetées 772
+[260,000 positions lues] 7,070 pos/s | acceptées 259,077 | rejetées 922
+[280,000 positions lues] 7,099 pos/s | acceptées 278,931 | rejetées 1,068
+[300,000 positions lues] 7,118 pos/s | acceptées 298,850 | rejetées 1,149
+[320,000 positions lues] 7,106 pos/s | acceptées 318,794 | rejetées 1,205
+[340,000 positions lues] 7,105 pos/s | acceptées 338,712 | rejetées 1,287
+[360,000 positions lues] 7,101 pos/s | acceptées 358,632 | rejetées 1,367
+[380,000 positions lues] 7,116 pos/s | acceptées 378,529 | rejetées 1,470
+[400,000 positions lues] 7,087 pos/s | acceptées 398,449 | rejetées 1,550
+[420,000 positions lues] 7,027 pos/s | acceptées 418,431 | rejetées 1,568
+[440,000 positions lues] 7,041 pos/s | acceptées 438,283 | rejetées 1,716
+[460,000 positions lues] 7,044 pos/s | acceptées 458,212 | rejetées 1,787
+[480,000 positions lues] 7,059 pos/s | acceptées 478,192 | rejetées 1,807
+[500,000 positions lues] 7,036 pos/s | acceptées 498,132 | rejetées 1,867
+[520,000 positions lues] 7,004 pos/s | acceptées 517,948 | rejetées 2,051
+[540,000 positions lues] 7,019 pos/s | acceptées 537,885 | rejetées 2,114
+[t03] conversion (2026-12-02T13:35:52Z)
+[560,000 positions lues] 7,006 pos/s | acceptées 557,794 | rejetées 2,205
+[580,000 positions lues] 7,000 pos/s | acceptées 577,759 | rejetées 2,240
+[20,000 positions lues] 5,804 pos/s | acceptées 19,953 | rejetées 46
+[600,000 positions lues] 7,014 pos/s | acceptées 597,671 | rejetées 2,328
+[40,000 positions lues] 6,045 pos/s | acceptées 39,920 | rejetées 79
+[620,000 positions lues] 7,013 pos/s | acceptées 617,597 | rejetées 2,402
+[60,000 positions lues] 6,121 pos/s | acceptées 59,830 | rejetées 169
+[640,000 positions lues] 7,026 pos/s | acceptées 637,535 | rejetées 2,464
+[80,000 positions lues] 6,401 pos/s | acceptées 79,679 | rejetées 320
+[660,000 positions lues] 7,029 pos/s | acceptées 657,505 | rejetées 2,494
+[100,000 positions lues] 6,401 pos/s | acceptées 99,560 | rejetées 439
+[680,000 positions lues] 7,040 pos/s | acceptées 677,453 | rejetées 2,546
+[120,000 positions lues] 6,361 pos/s | acceptées 119,427 | rejetées 572
+[700,000 positions lues] 7,051 pos/s | acceptées 697,332 | rejetées 2,667
+[140,000 positions lues] 6,350 pos/s | acceptées 139,332 | rejetées 667
+[720,000 positions lues] 7,051 pos/s | acceptées 717,237 | rejetées 2,762
+[160,000 positions lues] 6,363 pos/s | acceptées 159,251 | rejetées 748
+[740,000 positions lues] 7,061 pos/s | acceptées 737,111 | rejetées 2,888
+[180,000 positions lues] 6,444 pos/s | acceptées 179,192 | rejetées 807
+[760,000 positions lues] 7,063 pos/s | acceptées 757,046 | rejetées 2,953
+[200,000 positions lues] 6,516 pos/s | acceptées 199,162 | rejetées 837
+[780,000 positions lues] 7,068 pos/s | acceptées 776,983 | rejetées 3,016
+[800,000 positions lues] 7,075 pos/s | acceptées 796,849 | rejetées 3,150
+[220,000 positions lues] 6,547 pos/s | acceptées 219,089 | rejetées 910
+[820,000 positions lues] 7,074 pos/s | acceptées 816,766 | rejetées 3,233
+[240,000 positions lues] 6,598 pos/s | acceptées 239,031 | rejetées 968
+[840,000 positions lues] 7,080 pos/s | acceptées 836,698 | rejetées 3,301
+[260,000 positions lues] 6,591 pos/s | acceptées 258,950 | rejetées 1,049
+[860,000 positions lues] 7,080 pos/s | acceptées 856,676 | rejetées 3,323
+[280,000 positions lues] 6,602 pos/s | acceptées 278,911 | rejetées 1,088
+[880,000 positions lues] 7,088 pos/s | acceptées 876,603 | rejetées 3,396
+[300,000 positions lues] 6,647 pos/s | acceptées 298,836 | rejetées 1,163
+[900,000 positions lues] 7,096 pos/s | acceptées 896,582 | rejetées 3,417
+[320,000 positions lues] 6,662 pos/s | acceptées 318,758 | rejetées 1,241
+[920,000 positions lues] 7,097 pos/s | acceptées 916,488 | rejetées 3,511
+[340,000 positions lues] 6,697 pos/s | acceptées 338,712 | rejetées 1,287
+[t04] conversion (2026-12-02T13:36:44Z)
+[t05] conversion (2026-12-02T13:36:44Z)
+[t01] conversion (2026-12-02T13:36:44Z)
+[940,000 positions lues] 7,082 pos/s | acceptées 936,411 | rejetées 3,588
+[360,000 positions lues] 6,657 pos/s | acceptées 358,611 | rejetées 1,388
+[20,000 positions lues] 5,820 pos/s | acceptées 19,941 | rejetées 58
+[20,000 positions lues] 5,991 pos/s | acceptées 19,944 | rejetées 55
+[20,000 positions lues] 6,017 pos/s | acceptées 19,928 | rejetées 71
+[960,000 positions lues] 7,082 pos/s | acceptées 956,348 | rejetées 3,651
+[380,000 positions lues] 6,688 pos/s | acceptées 378,520 | rejetées 1,479
+[40,000 positions lues] 6,547 pos/s | acceptées 39,877 | rejetées 122
+[40,000 positions lues] 6,024 pos/s | acceptées 39,879 | rejetées 120
+[40,000 positions lues] 6,261 pos/s | acceptées 39,836 | rejetées 163
+[980,000 positions lues] 7,089 pos/s | acceptées 976,284 | rejetées 3,715
+[400,000 positions lues] 6,715 pos/s | acceptées 398,480 | rejetées 1,519
+[60,000 positions lues] 6,631 pos/s | acceptées 59,802 | rejetées 197
+[1,000,000 positions lues] 7,094 pos/s | acceptées 996,207 | rejetées 3,792
+[60,000 positions lues] 6,453 pos/s | acceptées 59,748 | rejetées 251
+[60,000 positions lues] 5,956 pos/s | acceptées 59,821 | rejetées 178
+[420,000 positions lues] 6,719 pos/s | acceptées 418,381 | rejetées 1,618
+[80,000 positions lues] 6,813 pos/s | acceptées 79,739 | rejetées 260
+[80,000 positions lues] 6,650 pos/s | acceptées 79,692 | rejetées 307
+[1,020,000 positions lues] 7,096 pos/s | acceptées 1,016,149 | rejetées 3,850
+[80,000 positions lues] 6,202 pos/s | acceptées 79,779 | rejetées 220
+[440,000 positions lues] 6,746 pos/s | acceptées 438,381 | rejetées 1,618
+[100,000 positions lues] 6,918 pos/s | acceptées 99,686 | rejetées 313
+[1,040,000 positions lues] 7,102 pos/s | acceptées 1,036,044 | rejetées 3,955
+[100,000 positions lues] 6,768 pos/s | acceptées 99,561 | rejetées 438
+[100,000 positions lues] 6,366 pos/s | acceptées 99,668 | rejetées 331
+[460,000 positions lues] 6,750 pos/s | acceptées 458,327 | rejetées 1,672
+[120,000 positions lues] 6,933 pos/s | acceptées 119,600 | rejetées 399
+[1,060,000 positions lues] 7,101 pos/s | acceptées 1,055,975 | rejetées 4,024
+[120,000 positions lues] 6,662 pos/s | acceptées 119,435 | rejetées 564
+[120,000 positions lues] 6,411 pos/s | acceptées 119,584 | rejetées 415
+[480,000 positions lues] 6,771 pos/s | acceptées 478,271 | rejetées 1,728
+[140,000 positions lues] 7,004 pos/s | acceptées 139,487 | rejetées 512
+[1,080,000 positions lues] 7,107 pos/s | acceptées 1,075,863 | rejetées 4,136
+[140,000 positions lues] 6,684 pos/s | acceptées 139,386 | rejetées 613
+[140,000 positions lues] 6,496 pos/s | acceptées 139,548 | rejetées 451
+[500,000 positions lues] 6,785 pos/s | acceptées 498,216 | rejetées 1,783
+[160,000 positions lues] 7,004 pos/s | acceptées 159,441 | rejetées 558
+[1,100,000 positions lues] 7,111 pos/s | acceptées 1,095,763 | rejetées 4,236
+[160,000 positions lues] 6,730 pos/s | acceptées 159,283 | rejetées 716
+[160,000 positions lues] 6,506 pos/s | acceptées 159,483 | rejetées 516
+[520,000 positions lues] 6,796 pos/s | acceptées 518,144 | rejetées 1,855
+[180,000 positions lues] 7,049 pos/s | acceptées 179,352 | rejetées 647
+[1,120,000 positions lues] 7,111 pos/s | acceptées 1,115,693 | rejetées 4,306
+[180,000 positions lues] 6,798 pos/s | acceptées 179,240 | rejetées 759
+[180,000 positions lues] 6,575 pos/s | acceptées 179,402 | rejetées 597
+[540,000 positions lues] 6,816 pos/s | acceptées 538,070 | rejetées 1,929
+[200,000 positions lues] 7,086 pos/s | acceptées 199,277 | rejetées 722
+[1,140,000 positions lues] 7,115 pos/s | acceptées 1,135,642 | rejetées 4,357
+[200,000 positions lues] 6,839 pos/s | acceptées 199,222 | rejetées 777
+[200,000 positions lues] 6,613 pos/s | acceptées 199,324 | rejetées 675
+[560,000 positions lues] 6,822 pos/s | acceptées 557,978 | rejetées 2,021
+[220,000 positions lues] 7,082 pos/s | acceptées 219,206 | rejetées 793
+[1,160,000 positions lues] 7,114 pos/s | acceptées 1,155,621 | rejetées 4,378
+[220,000 positions lues] 6,732 pos/s | acceptées 219,156 | rejetées 843
+[580,000 positions lues] 6,840 pos/s | acceptées 577,892 | rejetées 2,107
+[220,000 positions lues] 6,612 pos/s | acceptées 219,312 | rejetées 687
+[240,000 positions lues] 7,100 pos/s | acceptées 239,062 | rejetées 937
+[1,180,000 positions lues] 7,118 pos/s | acceptées 1,175,606 | rejetées 4,393
+[240,000 positions lues] 6,768 pos/s | acceptées 238,982 | rejetées 1,017
+[600,000 positions lues] 6,845 pos/s | acceptées 597,791 | rejetées 2,208
+[240,000 positions lues] 6,640 pos/s | acceptées 239,270 | rejetées 729
+[260,000 positions lues] 7,098 pos/s | acceptées 258,946 | rejetées 1,053
+[1,200,000 positions lues] 7,124 pos/s | acceptées 1,195,500 | rejetées 4,499
+[620,000 positions lues] 6,844 pos/s | acceptées 617,714 | rejetées 2,285
+[260,000 positions lues] 6,650 pos/s | acceptées 259,180 | rejetées 819
+[260,000 positions lues] 6,716 pos/s | acceptées 258,895 | rejetées 1,104
+[280,000 positions lues] 7,088 pos/s | acceptées 278,865 | rejetées 1,134
+[1,220,000 positions lues] 7,125 pos/s | acceptées 1,215,452 | rejetées 4,547
+[640,000 positions lues] 6,859 pos/s | acceptées 637,634 | rejetées 2,365
+[280,000 positions lues] 6,678 pos/s | acceptées 279,100 | rejetées 899
+[280,000 positions lues] 6,680 pos/s | acceptées 278,848 | rejetées 1,151
+[1,240,000 positions lues] 7,130 pos/s | acceptées 1,235,326 | rejetées 4,673
+[300,000 positions lues] 7,000 pos/s | acceptées 298,858 | rejetées 1,141
+[660,000 positions lues] 6,866 pos/s | acceptées 657,523 | rejetées 2,476
+[300,000 positions lues] 6,708 pos/s | acceptées 299,053 | rejetées 946
+[300,000 positions lues] 6,708 pos/s | acceptées 298,759 | rejetées 1,240
+[1,260,000 positions lues] 7,129 pos/s | acceptées 1,255,301 | rejetées 4,698
+[320,000 positions lues] 6,942 pos/s | acceptées 318,801 | rejetées 1,198
+[680,000 positions lues] 6,882 pos/s | acceptées 677,452 | rejetées 2,547
+[320,000 positions lues] 6,713 pos/s | acceptées 318,958 | rejetées 1,041
+[1,280,000 positions lues] 7,130 pos/s | acceptées 1,275,227 | rejetées 4,772
+[320,000 positions lues] 6,624 pos/s | acceptées 318,686 | rejetées 1,313
+[340,000 positions lues] 6,948 pos/s | acceptées 338,792 | rejetées 1,207
+[700,000 positions lues] 6,864 pos/s | acceptées 697,369 | rejetées 2,630
+[340,000 positions lues] 6,687 pos/s | acceptées 338,872 | rejetées 1,127
+[1,300,000 positions lues] 7,131 pos/s | acceptées 1,295,156 | rejetées 4,843
+[340,000 positions lues] 6,635 pos/s | acceptées 338,638 | rejetées 1,361
+[360,000 positions lues] 6,873 pos/s | acceptées 358,593 | rejetées 1,406
+[720,000 positions lues] 6,836 pos/s | acceptées 717,277 | rejetées 2,722
+[360,000 positions lues] 6,629 pos/s | acceptées 358,764 | rejetées 1,235
+[1,320,000 positions lues] 7,110 pos/s | acceptées 1,315,039 | rejetées 4,960
+[360,000 positions lues] 6,653 pos/s | acceptées 358,606 | rejetées 1,393
+[380,000 positions lues] 6,881 pos/s | acceptées 378,495 | rejetées 1,504
+[740,000 positions lues] 6,836 pos/s | acceptées 737,232 | rejetées 2,767
+[380,000 positions lues] 6,659 pos/s | acceptées 378,663 | rejetées 1,336
+[380,000 positions lues] 6,682 pos/s | acceptées 378,558 | rejetées 1,441
+[1,340,000 positions lues] 7,090 pos/s | acceptées 1,334,969 | rejetées 5,030
+[400,000 positions lues] 6,897 pos/s | acceptées 398,431 | rejetées 1,568
+[760,000 positions lues] 6,826 pos/s | acceptées 757,146 | rejetées 2,853
+[400,000 positions lues] 6,670 pos/s | acceptées 398,565 | rejetées 1,434
+[400,000 positions lues] 6,703 pos/s | acceptées 398,419 | rejetées 1,580
+[1,360,000 positions lues] 7,082 pos/s | acceptées 1,354,884 | rejetées 5,115
+[420,000 positions lues] 6,879 pos/s | acceptées 418,364 | rejetées 1,635
+[780,000 positions lues] 6,811 pos/s | acceptées 777,081 | rejetées 2,918
+[420,000 positions lues] 6,671 pos/s | acceptées 418,481 | rejetées 1,518
+[420,000 positions lues] 6,707 pos/s | acceptées 418,363 | rejetées 1,636
+[1,380,000 positions lues] 7,085 pos/s | acceptées 1,374,837 | rejetées 5,162
+[440,000 positions lues] 6,883 pos/s | acceptées 438,289 | rejetées 1,710
+[800,000 positions lues] 6,824 pos/s | acceptées 796,957 | rejetées 3,042
+[440,000 positions lues] 6,692 pos/s | acceptées 438,406 | rejetées 1,593
+[440,000 positions lues] 6,728 pos/s | acceptées 438,298 | rejetées 1,701
+[1,400,000 positions lues] 7,087 pos/s | acceptées 1,394,800 | rejetées 5,199
+[460,000 positions lues] 6,815 pos/s | acceptées 458,222 | rejetées 1,777
+[460,000 positions lues] 6,693 pos/s | acceptées 458,353 | rejetées 1,646
+[460,000 positions lues] 6,730 pos/s | acceptées 458,267 | rejetées 1,732
+[820,000 positions lues] 6,807 pos/s | acceptées 816,909 | rejetées 3,090
+[1,420,000 positions lues] 7,083 pos/s | acceptées 1,414,700 | rejetées 5,299
+[480,000 positions lues] 6,786 pos/s | acceptées 478,151 | rejetées 1,848
+[480,000 positions lues] 6,712 pos/s | acceptées 478,312 | rejetées 1,687
+[480,000 positions lues] 6,739 pos/s | acceptées 478,153 | rejetées 1,846
+[1,440,000 positions lues] 7,085 pos/s | acceptées 1,434,577 | rejetées 5,422
+[840,000 positions lues] 6,792 pos/s | acceptées 836,809 | rejetées 3,190
+[500,000 positions lues] 6,729 pos/s | acceptées 498,193 | rejetées 1,806
+[500,000 positions lues] 6,754 pos/s | acceptées 498,027 | rejetées 1,972
+[500,000 positions lues] 6,744 pos/s | acceptées 498,136 | rejetées 1,863
+[860,000 positions lues] 6,787 pos/s | acceptées 856,778 | rejetées 3,221
+[1,460,000 positions lues] 7,075 pos/s | acceptées 1,454,469 | rejetées 5,530
+[520,000 positions lues] 6,714 pos/s | acceptées 518,070 | rejetées 1,929
+[520,000 positions lues] 6,753 pos/s | acceptées 518,023 | rejetées 1,976
+[520,000 positions lues] 6,714 pos/s | acceptées 517,963 | rejetées 2,036
+[880,000 positions lues] 6,776 pos/s | acceptées 876,688 | rejetées 3,311
+[1,480,000 positions lues] 7,060 pos/s | acceptées 1,474,348 | rejetées 5,651
+[540,000 positions lues] 6,777 pos/s | acceptées 537,945 | rejetées 2,054
+[540,000 positions lues] 6,710 pos/s | acceptées 537,859 | rejetées 2,140
+[540,000 positions lues] 6,676 pos/s | acceptées 537,927 | rejetées 2,072
+[900,000 positions lues] 6,782 pos/s | acceptées 896,638 | rejetées 3,361
+[1,500,000 positions lues] 7,063 pos/s | acceptées 1,494,211 | rejetées 5,788
+[560,000 positions lues] 6,774 pos/s | acceptées 557,915 | rejetées 2,084
+[920,000 positions lues] 6,781 pos/s | acceptées 916,573 | rejetées 3,426
+[560,000 positions lues] 6,664 pos/s | acceptées 557,819 | rejetées 2,180
+[560,000 positions lues] 6,629 pos/s | acceptées 557,844 | rejetées 2,155
+[1,520,000 positions lues] 7,042 pos/s | acceptées 1,514,160 | rejetées 5,839
+[580,000 positions lues] 6,788 pos/s | acceptées 577,769 | rejetées 2,230
+[940,000 positions lues] 6,786 pos/s | acceptées 936,420 | rejetées 3,579
+[1,540,000 positions lues] 7,040 pos/s | acceptées 1,534,081 | rejetées 5,918
+[580,000 positions lues] 6,640 pos/s | acceptées 577,743 | rejetées 2,256
+[580,000 positions lues] 6,606 pos/s | acceptées 577,755 | rejetées 2,244
+[600,000 positions lues] 6,798 pos/s | acceptées 597,679 | rejetées 2,320
+[960,000 positions lues] 6,786 pos/s | acceptées 956,245 | rejetées 3,754
+[600,000 positions lues] 6,655 pos/s | acceptées 597,677 | rejetées 2,322
+[1,560,000 positions lues] 7,037 pos/s | acceptées 1,554,020 | rejetées 5,979
+[600,000 positions lues] 6,609 pos/s | acceptées 597,717 | rejetées 2,282
+[620,000 positions lues] 6,802 pos/s | acceptées 617,538 | rejetées 2,461
+[980,000 positions lues] 6,798 pos/s | acceptées 976,153 | rejetées 3,846
+[620,000 positions lues] 6,661 pos/s | acceptées 617,598 | rejetées 2,401
+[620,000 positions lues] 6,615 pos/s | acceptées 617,612 | rejetées 2,387
+[1,580,000 positions lues] 7,020 pos/s | acceptées 1,573,941 | rejetées 6,058
+[640,000 positions lues] 6,815 pos/s | acceptées 637,414 | rejetées 2,585
+[1,000,000 positions lues] 6,803 pos/s | acceptées 996,103 | rejetées 3,896
+[640,000 positions lues] 6,622 pos/s | acceptées 637,561 | rejetées 2,438
+[1,600,000 positions lues] 7,019 pos/s | acceptées 1,593,818 | rejetées 6,181
+[640,000 positions lues] 6,633 pos/s | acceptées 637,561 | rejetées 2,438
+[660,000 positions lues] 6,818 pos/s | acceptées 657,341 | rejetées 2,658
+[1,020,000 positions lues] 6,791 pos/s | acceptées 1,015,977 | rejetées 4,022
+[1,620,000 positions lues] 7,009 pos/s | acceptées 1,613,752 | rejetées 6,247
+[660,000 positions lues] 6,603 pos/s | acceptées 657,496 | rejetées 2,503
+[680,000 positions lues] 6,829 pos/s | acceptées 677,303 | rejetées 2,696
+[660,000 positions lues] 6,600 pos/s | acceptées 657,485 | rejetées 2,514
+[1,040,000 positions lues] 6,797 pos/s | acceptées 1,035,888 | rejetées 4,111
+[700,000 positions lues] 6,843 pos/s | acceptées 697,245 | rejetées 2,754
+[680,000 positions lues] 6,595 pos/s | acceptées 677,326 | rejetées 2,673
+[1,640,000 positions lues] 6,995 pos/s | acceptées 1,633,672 | rejetées 6,327
+[680,000 positions lues] 6,582 pos/s | acceptées 677,389 | rejetées 2,610
+[1,060,000 positions lues] 6,795 pos/s | acceptées 1,055,861 | rejetées 4,138
+[720,000 positions lues] 6,837 pos/s | acceptées 717,168 | rejetées 2,831
+[1,660,000 positions lues] 6,988 pos/s | acceptées 1,653,530 | rejetées 6,469
+[700,000 positions lues] 6,573 pos/s | acceptées 697,226 | rejetées 2,773
+[700,000 positions lues] 6,589 pos/s | acceptées 697,340 | rejetées 2,659
+[1,080,000 positions lues] 6,797 pos/s | acceptées 1,075,728 | rejetées 4,271
+[740,000 positions lues] 6,832 pos/s | acceptées 737,160 | rejetées 2,839
+[720,000 positions lues] 6,599 pos/s | acceptées 717,245 | rejetées 2,754
+[1,680,000 positions lues] 6,977 pos/s | acceptées 1,673,413 | rejetées 6,586
+[720,000 positions lues] 6,550 pos/s | acceptées 717,106 | rejetées 2,893
+[1,100,000 positions lues] 6,785 pos/s | acceptées 1,095,655 | rejetées 4,344
+[760,000 positions lues] 6,817 pos/s | acceptées 757,076 | rejetées 2,923
+[740,000 positions lues] 6,615 pos/s | acceptées 737,187 | rejetées 2,812
+[1,700,000 positions lues] 6,967 pos/s | acceptées 1,693,281 | rejetées 6,718
+[740,000 positions lues] 6,554 pos/s | acceptées 737,047 | rejetées 2,952
+[1,120,000 positions lues] 6,770 pos/s | acceptées 1,115,575 | rejetées 4,424
+[760,000 positions lues] 6,615 pos/s | acceptées 757,134 | rejetées 2,865
+[780,000 positions lues] 6,793 pos/s | acceptées 776,949 | rejetées 3,050
+[1,720,000 positions lues] 6,966 pos/s | acceptées 1,713,237 | rejetées 6,762
+[760,000 positions lues] 6,535 pos/s | acceptées 756,968 | rejetées 3,031
+[1,140,000 positions lues] 6,757 pos/s | acceptées 1,135,499 | rejetées 4,500
+[800,000 positions lues] 6,781 pos/s | acceptées 796,902 | rejetées 3,097
+[780,000 positions lues] 6,600 pos/s | acceptées 777,056 | rejetées 2,943
+[1,740,000 positions lues] 6,961 pos/s | acceptées 1,733,195 | rejetées 6,804
+[780,000 positions lues] 6,519 pos/s | acceptées 776,844 | rejetées 3,155
+[1,160,000 positions lues] 6,752 pos/s | acceptées 1,155,427 | rejetées 4,572
+[800,000 positions lues] 6,613 pos/s | acceptées 796,967 | rejetées 3,032
+[820,000 positions lues] 6,781 pos/s | acceptées 816,833 | rejetées 3,166
+[1,760,000 positions lues] 6,952 pos/s | acceptées 1,753,102 | rejetées 6,897
+[800,000 positions lues] 6,533 pos/s | acceptées 796,806 | rejetées 3,193
+[1,180,000 positions lues] 6,754 pos/s | acceptées 1,175,391 | rejetées 4,608
+[840,000 positions lues] 6,788 pos/s | acceptées 836,777 | rejetées 3,222
+[820,000 positions lues] 6,614 pos/s | acceptées 816,862 | rejetées 3,137
+[1,780,000 positions lues] 6,954 pos/s | acceptées 1,773,063 | rejetées 6,936
+[820,000 positions lues] 6,542 pos/s | acceptées 816,773 | rejetées 3,226
+[1,200,000 positions lues] 6,762 pos/s | acceptées 1,195,234 | rejetées 4,765
+[840,000 positions lues] 6,632 pos/s | acceptées 836,752 | rejetées 3,247
+[860,000 positions lues] 6,780 pos/s | acceptées 856,725 | rejetées 3,274
+[1,800,000 positions lues] 6,960 pos/s | acceptées 1,792,972 | rejetées 7,027
+[840,000 positions lues] 6,561 pos/s | acceptées 836,603 | rejetées 3,396
+[1,220,000 positions lues] 6,767 pos/s | acceptées 1,215,164 | rejetées 4,835
+[860,000 positions lues] 6,639 pos/s | acceptées 856,635 | rejetées 3,364
+[1,820,000 positions lues] 6,962 pos/s | acceptées 1,812,791 | rejetées 7,208
+[880,000 positions lues] 6,765 pos/s | acceptées 876,634 | rejetées 3,365
+[860,000 positions lues] 6,573 pos/s | acceptées 856,521 | rejetées 3,478
+[1,240,000 positions lues] 6,773 pos/s | acceptées 1,235,019 | rejetées 4,980
+[880,000 positions lues] 6,654 pos/s | acceptées 876,589 | rejetées 3,410
+[1,840,000 positions lues] 6,966 pos/s | acceptées 1,832,676 | rejetées 7,323
+[880,000 positions lues] 6,589 pos/s | acceptées 876,396 | rejetées 3,603
+[900,000 positions lues] 6,757 pos/s | acceptées 896,567 | rejetées 3,432
+[1,260,000 positions lues] 6,778 pos/s | acceptées 1,254,922 | rejetées 5,077
+[900,000 positions lues] 6,669 pos/s | acceptées 896,579 | rejetées 3,420
+[1,860,000 positions lues] 6,967 pos/s | acceptées 1,852,567 | rejetées 7,432
+[900,000 positions lues] 6,606 pos/s | acceptées 896,302 | rejetées 3,697
+[920,000 positions lues] 6,741 pos/s | acceptées 916,465 | rejetées 3,534
+[1,280,000 positions lues] 6,787 pos/s | acceptées 1,274,742 | rejetées 5,257
+[920,000 positions lues] 6,676 pos/s | acceptées 916,503 | rejetées 3,496
+[1,880,000 positions lues] 6,971 pos/s | acceptées 1,872,468 | rejetées 7,531
+[920,000 positions lues] 6,615 pos/s | acceptées 916,245 | rejetées 3,754
+[1,300,000 positions lues] 6,792 pos/s | acceptées 1,294,665 | rejetées 5,334
+[940,000 positions lues] 6,729 pos/s | acceptées 936,308 | rejetées 3,691
+[940,000 positions lues] 6,689 pos/s | acceptées 936,374 | rejetées 3,625
+[1,900,000 positions lues] 6,976 pos/s | acceptées 1,892,368 | rejetées 7,631
+[940,000 positions lues] 6,630 pos/s | acceptées 936,174 | rejetées 3,825
+[1,320,000 positions lues] 6,795 pos/s | acceptées 1,314,587 | rejetées 5,412
+[960,000 positions lues] 6,730 pos/s | acceptées 956,266 | rejetées 3,733
+[960,000 positions lues] 6,695 pos/s | acceptées 956,352 | rejetées 3,647
+[1,920,000 positions lues] 6,977 pos/s | acceptées 1,912,309 | rejetées 7,690
+[960,000 positions lues] 6,638 pos/s | acceptées 956,101 | rejetées 3,898
+[1,340,000 positions lues] 6,799 pos/s | acceptées 1,334,475 | rejetées 5,524
+[980,000 positions lues] 6,736 pos/s | acceptées 976,205 | rejetées 3,794
+[980,000 positions lues] 6,708 pos/s | acceptées 976,324 | rejetées 3,675
+[1,940,000 positions lues] 6,982 pos/s | acceptées 1,932,282 | rejetées 7,717
+[980,000 positions lues] 6,651 pos/s | acceptées 976,029 | rejetées 3,970
+[1,360,000 positions lues] 6,799 pos/s | acceptées 1,354,388 | rejetées 5,611
+[1,000,000 positions lues] 6,741 pos/s | acceptées 996,153 | rejetées 3,846
+[1,000,000 positions lues] 6,720 pos/s | acceptées 996,177 | rejetées 3,822
+[1,960,000 positions lues] 6,984 pos/s | acceptées 1,952,168 | rejetées 7,831
+[1,000,000 positions lues] 6,666 pos/s | acceptées 995,987 | rejetées 4,012
+[1,380,000 positions lues] 6,807 pos/s | acceptées 1,374,161 | rejetées 5,838
+[1,020,000 positions lues] 6,727 pos/s | acceptées 1,016,124 | rejetées 3,875
+[1,980,000 positions lues] 6,988 pos/s | acceptées 1,972,091 | rejetées 7,908
+[1,020,000 positions lues] 6,721 pos/s | acceptées 1,016,063 | rejetées 3,936
+[1,020,000 positions lues] 6,675 pos/s | acceptées 1,015,887 | rejetées 4,112
+[1,400,000 positions lues] 6,814 pos/s | acceptées 1,394,085 | rejetées 5,914
+[1,040,000 positions lues] 6,741 pos/s | acceptées 1,036,075 | rejetées 3,924
+[2,000,000 positions lues] 6,992 pos/s | acceptées 1,992,021 | rejetées 7,978
+[1,040,000 positions lues] 6,713 pos/s | acceptées 1,035,993 | rejetées 4,006
+[1,040,000 positions lues] 6,687 pos/s | acceptées 1,035,839 | rejetées 4,160
+
+Positions lues      : 2,007,984
+  filtrées          : 0 (min-visits / min-ply)
+  rejetées          : 7,984
+  acceptées         : 2,000,000
+Taux d'acceptation  : 99.60 % (2,000,000/2,007,984)
+Shards écrits       : 40 (2,000,000 positions)
+  écart : ('1rkr1bb1/ppppqp1p/1nn3p1/4P3/3B4/3N2P1/PPPP3P/NRK1RB1Q w - - 5 1', 36, 35, 0, 1)
+  écart : ('1rkr1bb1/pppp1p1p/1nn1q1p1/2B1P3/8/3N2P1/PPPP3P/NRK1RB1Q w - - 7 1', 38, 37, 0, 1)
+  écart : ('1rkr1bb1/pppp3p/1nn1qpp1/2B1P3/8/1N1N2P1/PPPP3P/1RK1RB1Q w - - 0 1', 40, 39, 0, 1)
+  écart : ('1rkr1bb1/pppp3p/1n2qpp1/2B1P3/3n4/3N2P1/PPPP3P/1RK1RB1Q w - - 0 1', 37, 36, 0, 1)
+  écart : ('1rkr1bb1/pppp3p/1n2q1p1/4p3/3B4/3N2P1/PPPP3P/1RK1RB1Q w - - 0 1', 39, 38, 0, 1)
+[t02] OK (40 shards) (2026-12-02T13:39:21Z)
+[1,420,000 positions lues] 6,818 pos/s | acceptées 1,413,925 | rejetées 6,074
+[1,060,000 positions lues] 6,748 pos/s | acceptées 1,055,997 | rejetées 4,002
+[1,060,000 positions lues] 6,694 pos/s | acceptées 1,055,641 | rejetées 4,358
+[1,060,000 positions lues] 6,709 pos/s | acceptées 1,055,944 | rejetées 4,055
+[1,440,000 positions lues] 6,824 pos/s | acceptées 1,433,822 | rejetées 6,177
+[1,080,000 positions lues] 6,747 pos/s | acceptées 1,075,883 | rejetées 4,116
+[1,080,000 positions lues] 6,703 pos/s | acceptées 1,075,593 | rejetées 4,406
+[1,080,000 positions lues] 6,717 pos/s | acceptées 1,075,874 | rejetées 4,125
+[1,460,000 positions lues] 6,826 pos/s | acceptées 1,453,775 | rejetées 6,224
+[1,100,000 positions lues] 6,750 pos/s | acceptées 1,095,779 | rejetées 4,220
+[1,100,000 positions lues] 6,710 pos/s | acceptées 1,095,507 | rejetées 4,492
+[1,100,000 positions lues] 6,707 pos/s | acceptées 1,095,790 | rejetées 4,209
+[1,480,000 positions lues] 6,831 pos/s | acceptées 1,473,712 | rejetées 6,287
+[1,120,000 positions lues] 6,754 pos/s | acceptées 1,115,762 | rejetées 4,237
+[1,120,000 positions lues] 6,714 pos/s | acceptées 1,115,474 | rejetées 4,525
+[1,500,000 positions lues] 6,835 pos/s | acceptées 1,493,498 | rejetées 6,501
+[1,120,000 positions lues] 6,692 pos/s | acceptées 1,115,726 | rejetées 4,273
+[1,140,000 positions lues] 6,758 pos/s | acceptées 1,135,736 | rejetées 4,263
+[1,140,000 positions lues] 6,723 pos/s | acceptées 1,135,436 | rejetées 4,563
+[1,140,000 positions lues] 6,688 pos/s | acceptées 1,135,680 | rejetées 4,319
+[1,520,000 positions lues] 6,828 pos/s | acceptées 1,513,411 | rejetées 6,588
+[1,160,000 positions lues] 6,758 pos/s | acceptées 1,155,696 | rejetées 4,303
+[1,160,000 positions lues] 6,729 pos/s | acceptées 1,155,400 | rejetées 4,599
+[1,160,000 positions lues] 6,693 pos/s | acceptées 1,155,610 | rejetées 4,389
+[1,540,000 positions lues] 6,825 pos/s | acceptées 1,533,311 | rejetées 6,688
+[1,180,000 positions lues] 6,764 pos/s | acceptées 1,175,577 | rejetées 4,422
+[1,180,000 positions lues] 6,739 pos/s | acceptées 1,175,325 | rejetées 4,674
+[1,180,000 positions lues] 6,701 pos/s | acceptées 1,175,592 | rejetées 4,407
+[1,560,000 positions lues] 6,826 pos/s | acceptées 1,553,288 | rejetées 6,711
+[1,200,000 positions lues] 6,772 pos/s | acceptées 1,195,493 | rejetées 4,506
+[1,200,000 positions lues] 6,748 pos/s | acceptées 1,195,273 | rejetées 4,726
+[1,200,000 positions lues] 6,710 pos/s | acceptées 1,195,575 | rejetées 4,424
+[1,580,000 positions lues] 6,831 pos/s | acceptées 1,573,237 | rejetées 6,762
+[1,220,000 positions lues] 6,776 pos/s | acceptées 1,215,441 | rejetées 4,558
+[1,220,000 positions lues] 6,753 pos/s | acceptées 1,215,253 | rejetées 4,746
+[1,220,000 positions lues] 6,711 pos/s | acceptées 1,215,481 | rejetées 4,518
+[1,600,000 positions lues] 6,836 pos/s | acceptées 1,593,203 | rejetées 6,796
+[1,240,000 positions lues] 6,784 pos/s | acceptées 1,235,380 | rejetées 4,619
+[1,240,000 positions lues] 6,763 pos/s | acceptées 1,235,172 | rejetées 4,827
+[1,240,000 positions lues] 6,717 pos/s | acceptées 1,235,354 | rejetées 4,645
+[1,620,000 positions lues] 6,838 pos/s | acceptées 1,613,090 | rejetées 6,909
+[1,260,000 positions lues] 6,788 pos/s | acceptées 1,255,313 | rejetées 4,686
+[1,260,000 positions lues] 6,768 pos/s | acceptées 1,255,056 | rejetées 4,943
+[1,640,000 positions lues] 6,842 pos/s | acceptées 1,633,047 | rejetées 6,952
+[1,260,000 positions lues] 6,715 pos/s | acceptées 1,255,282 | rejetées 4,717
+[1,280,000 positions lues] 6,797 pos/s | acceptées 1,275,266 | rejetées 4,733
+[1,280,000 positions lues] 6,778 pos/s | acceptées 1,274,985 | rejetées 5,014
+[1,660,000 positions lues] 6,843 pos/s | acceptées 1,652,990 | rejetées 7,009
+[1,300,000 positions lues] 6,805 pos/s | acceptées 1,295,174 | rejetées 4,825
+[1,280,000 positions lues] 6,707 pos/s | acceptées 1,275,193 | rejetées 4,806
+[1,300,000 positions lues] 6,787 pos/s | acceptées 1,294,917 | rejetées 5,082
+[1,680,000 positions lues] 6,848 pos/s | acceptées 1,672,904 | rejetées 7,095
+[1,300,000 positions lues] 6,716 pos/s | acceptées 1,295,105 | rejetées 4,894
+[1,320,000 positions lues] 6,808 pos/s | acceptées 1,315,057 | rejetées 4,942
+[1,320,000 positions lues] 6,791 pos/s | acceptées 1,314,846 | rejetées 5,153
+[1,700,000 positions lues] 6,854 pos/s | acceptées 1,692,799 | rejetées 7,200
+[1,340,000 positions lues] 6,817 pos/s | acceptées 1,334,942 | rejetées 5,057
+[1,320,000 positions lues] 6,716 pos/s | acceptées 1,315,041 | rejetées 4,958
+[1,340,000 positions lues] 6,801 pos/s | acceptées 1,334,732 | rejetées 5,267
+[1,720,000 positions lues] 6,846 pos/s | acceptées 1,712,694 | rejetées 7,305
+[1,360,000 positions lues] 6,820 pos/s | acceptées 1,354,906 | rejetées 5,093
+[1,360,000 positions lues] 6,804 pos/s | acceptées 1,354,664 | rejetées 5,335
+[1,340,000 positions lues] 6,716 pos/s | acceptées 1,334,979 | rejetées 5,020
+[1,380,000 positions lues] 6,826 pos/s | acceptées 1,374,761 | rejetées 5,238
+[1,740,000 positions lues] 6,846 pos/s | acceptées 1,732,579 | rejetées 7,420
+[1,380,000 positions lues] 6,812 pos/s | acceptées 1,374,570 | rejetées 5,429
+[1,360,000 positions lues] 6,721 pos/s | acceptées 1,354,916 | rejetées 5,083
+[1,400,000 positions lues] 6,835 pos/s | acceptées 1,394,715 | rejetées 5,284
+[1,400,000 positions lues] 6,821 pos/s | acceptées 1,394,481 | rejetées 5,518
+[1,760,000 positions lues] 6,848 pos/s | acceptées 1,752,509 | rejetées 7,490
+[1,380,000 positions lues] 6,730 pos/s | acceptées 1,374,848 | rejetées 5,151
+[1,420,000 positions lues] 6,837 pos/s | acceptées 1,414,630 | rejetées 5,369
+[1,420,000 positions lues] 6,825 pos/s | acceptées 1,414,452 | rejetées 5,547
+[1,780,000 positions lues] 6,852 pos/s | acceptées 1,772,468 | rejetées 7,531
+[1,400,000 positions lues] 6,736 pos/s | acceptées 1,394,781 | rejetées 5,218
+[1,440,000 positions lues] 6,846 pos/s | acceptées 1,434,615 | rejetées 5,384
+[1,440,000 positions lues] 6,833 pos/s | acceptées 1,434,356 | rejetées 5,643
+[1,800,000 positions lues] 6,857 pos/s | acceptées 1,792,401 | rejetées 7,598
+[1,420,000 positions lues] 6,727 pos/s | acceptées 1,414,652 | rejetées 5,347
+[1,460,000 positions lues] 6,838 pos/s | acceptées 1,454,279 | rejetées 5,720
+[1,460,000 positions lues] 6,844 pos/s | acceptées 1,454,538 | rejetées 5,461
+[1,820,000 positions lues] 6,858 pos/s | acceptées 1,812,346 | rejetées 7,653
+[1,440,000 positions lues] 6,727 pos/s | acceptées 1,434,610 | rejetées 5,389
+[1,480,000 positions lues] 6,845 pos/s | acceptées 1,474,166 | rejetées 5,833
+[1,480,000 positions lues] 6,849 pos/s | acceptées 1,474,501 | rejetées 5,498
+[1,840,000 positions lues] 6,864 pos/s | acceptées 1,832,252 | rejetées 7,747
+[1,460,000 positions lues] 6,726 pos/s | acceptées 1,454,543 | rejetées 5,456
+[1,500,000 positions lues] 6,852 pos/s | acceptées 1,494,036 | rejetées 5,963
+[1,500,000 positions lues] 6,855 pos/s | acceptées 1,494,465 | rejetées 5,534
+[1,860,000 positions lues] 6,867 pos/s | acceptées 1,852,164 | rejetées 7,835
+[1,480,000 positions lues] 6,725 pos/s | acceptées 1,474,440 | rejetées 5,559
+[1,520,000 positions lues] 6,855 pos/s | acceptées 1,513,933 | rejetées 6,066
+[1,520,000 positions lues] 6,858 pos/s | acceptées 1,514,434 | rejetées 5,565
+[1,880,000 positions lues] 6,872 pos/s | acceptées 1,872,016 | rejetées 7,983
+[1,500,000 positions lues] 6,731 pos/s | acceptées 1,494,315 | rejetées 5,684
+[1,540,000 positions lues] 6,861 pos/s | acceptées 1,533,814 | rejetées 6,185
+[1,540,000 positions lues] 6,863 pos/s | acceptées 1,534,300 | rejetées 5,699
+[1,900,000 positions lues] 6,875 pos/s | acceptées 1,891,923 | rejetées 8,076
+[1,520,000 positions lues] 6,730 pos/s | acceptées 1,514,263 | rejetées 5,736
+[1,560,000 positions lues] 6,857 pos/s | acceptées 1,553,725 | rejetées 6,274
+[1,560,000 positions lues] 6,864 pos/s | acceptées 1,554,260 | rejetées 5,739
+[1,920,000 positions lues] 6,877 pos/s | acceptées 1,911,851 | rejetées 8,148
+[1,540,000 positions lues] 6,721 pos/s | acceptées 1,534,213 | rejetées 5,786
+[1,580,000 positions lues] 6,863 pos/s | acceptées 1,573,684 | rejetées 6,315
+[1,580,000 positions lues] 6,871 pos/s | acceptées 1,574,213 | rejetées 5,786
+[1,940,000 positions lues] 6,881 pos/s | acceptées 1,931,693 | rejetées 8,306
+[1,560,000 positions lues] 6,720 pos/s | acceptées 1,554,140 | rejetées 5,859
+[1,600,000 positions lues] 6,869 pos/s | acceptées 1,593,520 | rejetées 6,479
+[1,960,000 positions lues] 6,883 pos/s | acceptées 1,951,667 | rejetées 8,332
+[1,600,000 positions lues] 6,865 pos/s | acceptées 1,594,199 | rejetées 5,800
+[1,580,000 positions lues] 6,728 pos/s | acceptées 1,574,066 | rejetées 5,933
+[1,620,000 positions lues] 6,870 pos/s | acceptées 1,613,431 | rejetées 6,568
+[1,980,000 positions lues] 6,888 pos/s | acceptées 1,971,563 | rejetées 8,436
+[1,620,000 positions lues] 6,866 pos/s | acceptées 1,614,153 | rejetées 5,846
+[1,600,000 positions lues] 6,734 pos/s | acceptées 1,594,038 | rejetées 5,961
+[1,640,000 positions lues] 6,877 pos/s | acceptées 1,633,347 | rejetées 6,652
+[2,000,000 positions lues] 6,892 pos/s | acceptées 1,991,491 | rejetées 8,508
+[1,640,000 positions lues] 6,872 pos/s | acceptées 1,634,119 | rejetées 5,880
+
+Positions lues      : 2,008,553
+  filtrées          : 0 (min-visits / min-ply)
+  rejetées          : 8,553
+  acceptées         : 2,000,000
+Taux d'acceptation  : 99.57 % (2,000,000/2,008,553)
+Shards écrits       : 40 (2,000,000 positions)
+  écart : ('r2knb1r/p1p2qpp/1n3p2/1p1pp3/4P1P1/1P6/P1PPNP1P/BR1KN1QR w - - 0 1', 32, 31, 0, 1)
+  écart : ('r2k3r/p1pn2pp/3n4/1p2p1P1/8/bP6/P1PPN1NP/BR1K3R w - - 1 1', 29, 28, 0, 1)
+  écart : ('r2k3r/p1pn2pp/3n4/1pb1p1P1/8/1P6/P1PPN1NP/BR1K1R2 w - - 3 1', 39, 38, 0, 1)
+  écart : ('r2k3r/p1pn2pp/3n4/1pb3P1/3p4/1P6/P1P1N1NP/BR1K1R2 w - - 0 1', 37, 36, 0, 1)
+  écart : ('r2kr3/p1pn2pp/3n4/1pb3P1/3N4/1P6/P1P3NP/BR1K1R2 w - - 1 1', 35, 34, 0, 1)
+[t03] OK (40 shards) (2026-12-02T13:40:45Z)
+[1,620,000 positions lues] 6,731 pos/s | acceptées 1,613,974 | rejetées 6,025
+[1,660,000 positions lues] 6,879 pos/s | acceptées 1,653,294 | rejetées 6,705
+[1,660,000 positions lues] 6,872 pos/s | acceptées 1,653,942 | rejetées 6,057
+[1,680,000 positions lues] 6,885 pos/s | acceptées 1,673,252 | rejetées 6,747
+[1,640,000 positions lues] 6,729 pos/s | acceptées 1,633,930 | rejetées 6,069
+[1,680,000 positions lues] 6,878 pos/s | acceptées 1,673,847 | rejetées 6,152
+[1,700,000 positions lues] 6,890 pos/s | acceptées 1,693,190 | rejetées 6,809
+[1,660,000 positions lues] 6,730 pos/s | acceptées 1,653,815 | rejetées 6,184
+[1,700,000 positions lues] 6,884 pos/s | acceptées 1,693,761 | rejetées 6,238
+[1,720,000 positions lues] 6,892 pos/s | acceptées 1,713,109 | rejetées 6,890
+[1,680,000 positions lues] 6,736 pos/s | acceptées 1,673,731 | rejetées 6,268
+[1,720,000 positions lues] 6,886 pos/s | acceptées 1,713,665 | rejetées 6,334
+[1,740,000 positions lues] 6,894 pos/s | acceptées 1,733,076 | rejetées 6,923
+[1,700,000 positions lues] 6,741 pos/s | acceptées 1,693,696 | rejetées 6,303
+[1,740,000 positions lues] 6,890 pos/s | acceptées 1,733,628 | rejetées 6,371
+[1,760,000 positions lues] 6,889 pos/s | acceptées 1,753,055 | rejetées 6,944
+[1,720,000 positions lues] 6,744 pos/s | acceptées 1,713,624 | rejetées 6,375
+[1,760,000 positions lues] 6,883 pos/s | acceptées 1,753,613 | rejetées 6,386
+[1,780,000 positions lues] 6,894 pos/s | acceptées 1,772,997 | rejetées 7,002
+[1,740,000 positions lues] 6,751 pos/s | acceptées 1,733,513 | rejetées 6,486
+[1,780,000 positions lues] 6,890 pos/s | acceptées 1,773,541 | rejetées 6,458
+[1,800,000 positions lues] 6,899 pos/s | acceptées 1,792,871 | rejetées 7,128
+[1,760,000 positions lues] 6,755 pos/s | acceptées 1,753,473 | rejetées 6,526
+[1,800,000 positions lues] 6,895 pos/s | acceptées 1,793,471 | rejetées 6,528
+[1,820,000 positions lues] 6,901 pos/s | acceptées 1,812,819 | rejetées 7,180
+[1,780,000 positions lues] 6,761 pos/s | acceptées 1,773,372 | rejetées 6,627
+[1,820,000 positions lues] 6,896 pos/s | acceptées 1,813,425 | rejetées 6,574
+[1,840,000 positions lues] 6,907 pos/s | acceptées 1,832,738 | rejetées 7,261
+[1,800,000 positions lues] 6,769 pos/s | acceptées 1,793,240 | rejetées 6,759
+[1,840,000 positions lues] 6,900 pos/s | acceptées 1,833,333 | rejetées 6,666
+[1,820,000 positions lues] 6,771 pos/s | acceptées 1,813,181 | rejetées 6,818
+[1,860,000 positions lues] 6,907 pos/s | acceptées 1,852,571 | rejetées 7,428
+[1,860,000 positions lues] 6,900 pos/s | acceptées 1,853,279 | rejetées 6,720
+[1,840,000 positions lues] 6,777 pos/s | acceptées 1,833,082 | rejetées 6,917
+[1,880,000 positions lues] 6,907 pos/s | acceptées 1,872,530 | rejetées 7,469
+[1,880,000 positions lues] 6,905 pos/s | acceptées 1,873,192 | rejetées 6,807
+[1,860,000 positions lues] 6,780 pos/s | acceptées 1,853,034 | rejetées 6,965
+[1,900,000 positions lues] 6,912 pos/s | acceptées 1,892,467 | rejetées 7,532
+[1,900,000 positions lues] 6,910 pos/s | acceptées 1,893,140 | rejetées 6,859
+[1,880,000 positions lues] 6,784 pos/s | acceptées 1,872,978 | rejetées 7,021
+[1,920,000 positions lues] 6,914 pos/s | acceptées 1,912,399 | rejetées 7,600
+[1,920,000 positions lues] 6,911 pos/s | acceptées 1,913,066 | rejetées 6,933
+[1,940,000 positions lues] 6,919 pos/s | acceptées 1,932,367 | rejetées 7,632
+[1,900,000 positions lues] 6,782 pos/s | acceptées 1,892,960 | rejetées 7,039
+[1,940,000 positions lues] 6,915 pos/s | acceptées 1,932,951 | rejetées 7,048
+[1,960,000 positions lues] 6,921 pos/s | acceptées 1,952,314 | rejetées 7,685
+[1,960,000 positions lues] 6,916 pos/s | acceptées 1,952,903 | rejetées 7,096
+[1,920,000 positions lues] 6,771 pos/s | acceptées 1,912,924 | rejetées 7,075
+[1,980,000 positions lues] 6,926 pos/s | acceptées 1,972,231 | rejetées 7,768
+[1,980,000 positions lues] 6,919 pos/s | acceptées 1,972,715 | rejetées 7,284
+[1,940,000 positions lues] 6,774 pos/s | acceptées 1,932,827 | rejetées 7,172
+[2,000,000 positions lues] 6,930 pos/s | acceptées 1,992,088 | rejetées 7,911
+[2,000,000 positions lues] 6,924 pos/s | acceptées 1,992,634 | rejetées 7,365
+[1,960,000 positions lues] 6,778 pos/s | acceptées 1,952,765 | rejetées 7,234
+
+Positions lues      : 2,007,911
+  filtrées          : 0 (min-visits / min-ply)
+  rejetées          : 7,911
+  acceptées         : 2,000,000
+Taux d'acceptation  : 99.61 % (2,000,000/2,007,911)
+Shards écrits       : 40 (2,000,000 positions)
+  écart : ('r1k1n2b/3p1r1p/2p1n1p1/1p2Pp2/p4P2/3NN1P1/1PPP3P/BRK2R2 w - - 2 1', 26, 24, 0, 2)
+  écart : ('r1k1n2b/3p1r1p/2p1n1p1/1p2Pp2/5P2/1p1NN1P1/2PP3P/BRK2R2 w - - 0 1', 32, 30, 0, 2)
+  écart : ('r1k1n2b/5r1p/2ppn1p1/1p2Pp2/5P2/1P1NN1P1/3P3P/BRK2R2 w - - 0 1', 32, 30, 0, 2)
+  écart : ('r1k1n2b/3r3p/2ppn1p1/1p2Pp2/5P2/1P1N2P1/2NP3P/BRK2R2 w - - 2 1', 29, 27, 0, 2)
+  écart : ('r1k1n2b/3r3p/2p1n1p1/1p2pp2/5P2/1P1N2P1/1BNP3P/1RK2R2 w - - 0 1', 31, 29, 0, 2)
+
+Positions lues      : 2,007,384
+  filtrées          : 0 (min-visits / min-ply)
+  rejetées          : 7,384
+  acceptées         : 2,000,000
+Taux d'acceptation  : 99.63 % (2,000,000/2,007,384)
+Shards écrits       : 40 (2,000,000 positions)
+  écart : ('brk1nrnq/p1ppbppp/1p6/4p3/4P3/1P6/P1PPBPPP/BRK1NRNQ w - - 2 1', 33, 32, 0, 1)
+  écart : ('1rk1nrnq/p1ppbppp/1p6/4p3/4b3/1P6/P1PPBPPP/BRK1NRNQ w - - 0 1', 33, 32, 0, 1)
+  écart : ('1rk1nrnq/p1ppbppp/1p6/4B3/4b3/1P6/P1PPBPPP/1RK1NRNQ w - - 0 1', 40, 39, 0, 1)
+  écart : ('1rk1nrnq/pbppbppp/Bp6/4B3/8/1P6/P1PP1PPP/1RK1NRNQ w - - 2 1', 38, 37, 0, 1)
+  écart : ('2k1nrnq/prppbppp/1p6/4B3/8/1P6/P1PP1PPP/1RK1NRNQ w - - 0 1', 33, 32, 0, 1)
+[t04] OK (40 shards) (2026-12-02T13:41:35Z)
+[t05] OK (40 shards) (2026-12-02T13:41:35Z)
+[1,980,000 positions lues] 6,783 pos/s | acceptées 1,972,695 | rejetées 7,304
+[2,000,000 positions lues] 6,789 pos/s | acceptées 1,992,614 | rejetées 7,385
+
+Positions lues      : 2,007,401
+  filtrées          : 0 (min-visits / min-ply)
+  rejetées          : 7,401
+  acceptées         : 2,000,000
+Taux d'acceptation  : 99.63 % (2,000,000/2,007,401)
+Shards écrits       : 40 (2,000,000 positions)
+  écart : ('qbrknrbn/pppppppp/8/8/8/8/PPPPPPPP/QBRKNRBN w - - 0 1', 20, 19, 0, 1)
+  écart : ('qbrknrbn/pp1ppppp/8/2p5/8/8/PPPPPPPP/QBRKNRBN w - - 0 1', 20, 19, 0, 1)
+  écart : ('qbrknrbn/pp1ppppp/8/2p5/2P5/8/PP1PPPPP/QBRKNRBN w - - 0 1', 28, 27, 0, 1)
+  écart : ('qbrknrbn/p2ppppp/1p6/2p5/2P5/8/PP1PPPPP/QBRKNRBN w - - 0 1', 28, 27, 0, 1)
+  écart : ('qbrknrbn/pp1pp1pp/5p2/2p5/2P5/1P6/P2PPPPP/QBRKNRBN w - - 0 1', 32, 31, 0, 1)
+[t01] OK (40 shards) (2026-12-02T13:41:41Z)
+[t01] déjà converti (40 shards), skip
+[t02] déjà converti (40 shards), skip
+[t03] déjà converti (40 shards), skip
+[t04] déjà converti (40 shards), skip
+[t05] déjà converti (40 shards), skip
+=== 2026-12-02T13:41:41Z | Total shards 10M: 200 ===
+=== 2026-12-02T13:41:41Z | Sous-ensemble 5M prêt: 105 shards ===
+=== 2026-12-02T13:41:41Z | 2. PHASE 1 : Tuning hyperparamètres (5M, 4 époques, graine 42) ===
+=== 2026-12-02T13:41:41Z | START T1_base_v1 (variant=small_res5_64_v1 seed=42 lr=3e-3 wdl=1.5 extra='') ===
+shards: 105 (train 100, val 5) | variante small_res5_64_v1 | device cuda | amp True
+paramètres: 399,482
+époque   1/4 | train loss 3.9664 (p 2.6566, v 0.8732) top1 0.2674 wdl 0.7764 mlh 85.1 | val loss 4.2767 (p 2.5361, v 1.1604) top1 0.3082 wdl 0.7309 mlh 84.6 | lr 2.56e-03 | 170.2s
+  -> nouveau best.pt (val loss -0.6736)
+époque   2/4 | train loss 3.6073 (p 2.4445, v 0.7752) top1 0.3327 wdl 0.8195 mlh 84.7 | val loss 4.1325 (p 2.4241, v 1.1389) top1 0.3394 wdl 0.7481 mlh 84.4 | lr 1.50e-03 | 171.4s
+  -> nouveau best.pt (val loss -0.7134)
+époque   3/4 | train loss 3.4642 (p 2.3436, v 0.7471) top1 0.3676 wdl 0.8330 mlh 84.6 | val loss 4.1910 (p 2.3466, v 1.2296) top1 0.3726 wdl 0.6687 mlh 84.8 | lr 4.39e-04 | 168.2s
+époque   4/4 | train loss 3.3913 (p 2.2941, v 0.7315) top1 0.3868 wdl 0.8420 mlh 84.6 | val loss 3.6906 (p 2.2965, v 0.9294) top1 0.3828 wdl 0.7775 mlh 84.5 | lr 0.00e+00 | 179.3s
+  -> nouveau best.pt (val loss -0.7716)
+=== 2026-12-02T13:53:28Z | DONE T1_base_v1 ===
+=== 2026-12-02T13:53:28Z | START T2_arch_v2 (variant=small_res5_64 seed=42 lr=3e-3 wdl=1.5 extra='') ===
+shards: 105 (train 100, val 5) | variante small_res5_64 | device cuda | amp True
+paramètres: 461,704
+époque   1/4 | train loss 4.0544 (p 2.7026, v 0.9012) top1 0.2545 wdl 0.7657 mlh 86.7 | val loss 5.0992 (p 2.6508, v 1.6323) top1 0.2756 wdl 0.6930 mlh 97.8 | lr 2.56e-03 | 175.4s
+  -> nouveau best.pt (val loss -0.6221)
+époque   2/4 | train loss 3.7279 (p 2.5331, v 0.7965) top1 0.3044 wdl 0.8103 mlh 89.7 | val loss 5.9328 (p 2.6823, v 2.1670) top1 0.3248 wdl 0.6667 mlh 104.8 | lr 1.50e-03 | 160.7s
+  -> nouveau best.pt (val loss -0.6581)
+époque   3/4 | train loss 3.5500 (p 2.4102, v 0.7598) top1 0.3448 wdl 0.8259 mlh 89.6 | val loss 5.7059 (p 2.6065, v 2.0663) top1 0.3475 wdl 0.6213 mlh 104.9 | lr 4.39e-04 | 176.8s
+  -> nouveau best.pt (val loss -0.6582)
+époque   4/4 | train loss 3.4567 (p 2.3454, v 0.7409) top1 0.3688 wdl 0.8358 mlh 90.4 | val loss 3.7291 (p 2.3406, v 0.9257) top1 0.3729 wdl 0.7750 mlh 95.6 | lr 0.00e+00 | 170.9s
+  -> nouveau best.pt (val loss -0.7604)
+=== 2026-12-02T14:05:05Z | DONE T2_arch_v2 ===
+=== 2026-12-02T14:05:05Z | START T3_warm_lr3 (variant=small_res5_64 seed=42 lr=3e-3 wdl=1.5 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 105 (train 100, val 5) | variante small_res5_64 | device cuda | amp True
+paramètres: 461,704
+époque   1/4 | train loss 4.0295 (p 2.6644, v 0.9100) top1 0.2639 wdl 0.7608 mlh 87.3 | val loss 3.7754 (p 2.5551, v 0.8136) top1 0.3036 wdl 0.8062 mlh 88.9 | lr 2.85e-03 | 169.5s
+  -> nouveau best.pt (val loss -0.7067)
+époque   2/4 | train loss 3.6318 (p 2.4466, v 0.7901) top1 0.3320 wdl 0.8127 mlh 91.0 | val loss 4.3877 (p 2.3921, v 1.3304) top1 0.3563 wdl 0.7406 mlh 90.6 | lr 1.85e-03 | 172.5s
+  -> nouveau best.pt (val loss -0.7266)
+époque   3/4 | train loss 3.4639 (p 2.3409, v 0.7487) top1 0.3685 wdl 0.8321 mlh 90.5 | val loss 3.4618 (p 2.3126, v 0.7662) top1 0.3813 wdl 0.8214 mlh 90.7 | lr 5.89e-04 | 163.1s
+  -> nouveau best.pt (val loss -0.7920)
+époque   4/4 | train loss 3.3808 (p 2.2902, v 0.7271) top1 0.3888 wdl 0.8450 mlh 89.6 | val loss 3.3757 (p 2.2876, v 0.7254) top1 0.3910 wdl 0.8449 mlh 89.7 | lr 3.00e-05 | 172.8s
+  -> nouveau best.pt (val loss -0.8134)
+=== 2026-12-02T14:16:35Z | DONE T3_warm_lr3 ===
+=== 2026-12-02T14:16:35Z | START T4_lr2 (variant=small_res5_64 seed=42 lr=2e-3 wdl=1.5 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 105 (train 100, val 5) | variante small_res5_64 | device cuda | amp True
+paramètres: 461,704
+époque   1/4 | train loss 4.0289 (p 2.6764, v 0.9017) top1 0.2610 wdl 0.7650 mlh 86.6 | val loss 4.6152 (p 2.6564, v 1.3059) top1 0.2947 wdl 0.7598 mlh 89.8 | lr 1.90e-03 | 169.8s
+  -> nouveau best.pt (val loss -0.6746)
+époque   2/4 | train loss 3.6358 (p 2.4609, v 0.7833) top1 0.3271 wdl 0.8161 mlh 89.8 | val loss 4.7000 (p 2.4103, v 1.5265) top1 0.3437 wdl 0.6406 mlh 88.6 | lr 1.23e-03 | 168.1s
+époque   3/4 | train loss 3.4661 (p 2.3480, v 0.7454) top1 0.3657 wdl 0.8343 mlh 89.6 | val loss 3.4904 (p 2.3232, v 0.7781) top1 0.3722 wdl 0.8140 mlh 88.9 | lr 3.93e-04 | 178.3s
+  -> nouveau best.pt (val loss -0.7792)
+époque   4/4 | train loss 3.3906 (p 2.2979, v 0.7285) top1 0.3861 wdl 0.8443 mlh 88.9 | val loss 3.4247 (p 2.2970, v 0.7518) top1 0.3876 wdl 0.8333 mlh 89.7 | lr 2.00e-05 | 179.6s
+  -> nouveau best.pt (val loss -0.8042)
+=== 2026-12-02T14:28:22Z | DONE T4_lr2 ===
+=== 2026-12-02T14:28:22Z | START T5_lr45 (variant=small_res5_64 seed=42 lr=4.5e-3 wdl=1.5 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 105 (train 100, val 5) | variante small_res5_64 | device cuda | amp True
+paramètres: 461,704
+époque   1/4 | train loss 4.0317 (p 2.6652, v 0.9110) top1 0.2641 wdl 0.7615 mlh 86.0 | val loss 4.4870 (p 2.5500, v 1.2913) top1 0.3054 wdl 0.7307 mlh 109.2 | lr 4.28e-03 | 178.4s
+  -> nouveau best.pt (val loss -0.6707)
+époque   2/4 | train loss 3.6674 (p 2.4674, v 0.8000) top1 0.3257 wdl 0.8088 mlh 86.2 | val loss 4.9502 (p 2.4252, v 1.6833) top1 0.3530 wdl 0.7527 mlh 88.8 | lr 2.77e-03 | 174.3s
+  -> nouveau best.pt (val loss -0.7293)
+époque   3/4 | train loss 3.4662 (p 2.3434, v 0.7486) top1 0.3673 wdl 0.8323 mlh 84.9 | val loss 3.4140 (p 2.3082, v 0.7372) top1 0.3832 wdl 0.8384 mlh 84.9 | lr 8.84e-04 | 170.1s
+  -> nouveau best.pt (val loss -0.8024)
+époque   4/4 | train loss 3.3725 (p 2.2851, v 0.7249) top1 0.3908 wdl 0.8463 mlh 84.7 | val loss 3.3903 (p 2.2828, v 0.7383) top1 0.3931 wdl 0.8384 mlh 86.4 | lr 4.50e-05 | 177.6s
+  -> nouveau best.pt (val loss -0.8123)
+=== 2026-12-02T14:40:15Z | DONE T5_lr45 ===
+=== 2026-12-02T14:40:15Z | START T6_wdl1 (variant=small_res5_64 seed=42 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 105 (train 100, val 5) | variante small_res5_64 | device cuda | amp True
+paramètres: 461,704
+époque   1/4 | train loss 3.5308 (p 2.6297, v 0.9011) top1 0.2748 wdl 0.7649 mlh 88.7 | val loss 4.1339 (p 2.4771, v 1.6568) top1 0.3258 wdl 0.7373 mlh 105.9 | lr 2.85e-03 | 172.4s
+  -> nouveau best.pt (val loss -0.6945)
+époque   2/4 | train loss 3.1705 (p 2.3951, v 0.7753) top1 0.3484 wdl 0.8194 mlh 90.5 | val loss 3.3739 (p 2.3425, v 1.0314) top1 0.3656 wdl 0.7349 mlh 88.8 | lr 1.85e-03 | 173.8s
+  -> nouveau best.pt (val loss -0.7331)
+époque   3/4 | train loss 3.0379 (p 2.2966, v 0.7414) top1 0.3832 wdl 0.8363 mlh 89.5 | val loss 3.1705 (p 2.2777, v 0.8928) top1 0.3944 wdl 0.7578 mlh 89.8 | lr 5.89e-04 | 170.6s
+  -> nouveau best.pt (val loss -0.7733)
+époque   4/4 | train loss 2.9771 (p 2.2526, v 0.7245) top1 0.4023 wdl 0.8468 mlh 89.9 | val loss 2.9975 (p 2.2546, v 0.7429) top1 0.4029 wdl 0.8360 mlh 90.5 | lr 3.00e-05 | 164.5s
+  -> nouveau best.pt (val loss -0.8209)
+=== 2026-12-02T14:51:48Z | DONE T6_wdl1 ===
+=== 2026-12-02T14:51:48Z | Sélection automatique des meilleurs hyperparamètres ===
+=== Résultats Phase 1 (Tuning) ===
+  T6_wdl1        ep=4 top1=40.29% wdl=83.60% pol=2.2546 comb=0.8209
+  T3_warm_lr3    ep=4 top1=39.10% wdl=84.49% pol=2.2876 comb=0.8134
+  T5_lr45        ep=4 top1=39.31% wdl=83.84% pol=2.2828 comb=0.8123
+  T4_lr2         ep=4 top1=38.76% wdl=83.33% pol=2.2970 comb=0.8042
+  T1_base_v1     ep=4 top1=38.28% wdl=77.75% pol=2.2965 comb=0.7716
+  T2_arch_v2     ep=4 top1=37.29% wdl=77.50% pol=2.3406 comb=0.7604
+Recette retenue: T6_wdl1 lr= 3e-3 wdl= 1.0 extra= --warmup-epochs 0.5 --no-decay-bias-bn
+=== 2026-12-02T14:51:48Z | 3. PHASE 2 : Criblage des 6 architectures (10M, 4 époques, graine 42) ===
+Hyperparamètres retenus : lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn'
+=== 2026-12-02T14:51:48Z | START S_nano_ib48_s42 (variant=nano_ib48 seed=42 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 200 (train 195, val 5) | variante nano_ib48 | device cuda | amp True
+paramètres: 111,790
+/usr/local/lib/python3.11/dist-packages/torch/optim/lr_scheduler.py:216: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+époque   1/4 | train loss 3.5107 (p 2.6296, v 0.8811) top1 0.2741 wdl 0.7730 mlh 84.6 | val loss 3.5215 (p 2.4881, v 1.0334) top1 0.3207 wdl 0.7171 mlh 82.3 | lr 2.85e-03 | 315.3s
+  -> nouveau best.pt (val loss -0.6792)
+époque   2/4 | train loss 3.1833 (p 2.4105, v 0.7728) top1 0.3426 wdl 0.8210 mlh 82.7 | val loss 3.6467 (p 2.3772, v 1.2695) top1 0.3554 wdl 0.6936 mlh 81.9 | lr 1.85e-03 | 301.5s
+  -> nouveau best.pt (val loss -0.7022)
+époque   3/4 | train loss 3.0777 (p 2.3312, v 0.7465) top1 0.3705 wdl 0.8334 mlh 82.3 | val loss 3.2527 (p 2.3202, v 0.9325) top1 0.3785 wdl 0.7750 mlh 83.3 | lr 5.89e-04 | 319.3s
+  -> nouveau best.pt (val loss -0.7660)
+époque   4/4 | train loss 3.0339 (p 2.2993, v 0.7345) top1 0.3842 wdl 0.8400 mlh 82.2 | val loss 3.0340 (p 2.2979, v 0.7361) top1 0.3871 wdl 0.8384 mlh 82.6 | lr 3.00e-05 | 308.9s
+  -> nouveau best.pt (val loss -0.8063)
+=== 2026-12-02T15:12:59Z | DONE S_nano_ib48_s42 ===
+=== 2026-12-02T15:12:59Z | START S_small_ib6_64_s42 (variant=small_ib6_64 seed=42 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 200 (train 195, val 5) | variante small_ib6_64 | device cuda | amp True
+paramètres: 253,368
+/usr/local/lib/python3.11/dist-packages/torch/optim/lr_scheduler.py:216: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+époque   1/4 | train loss 3.4771 (p 2.6094, v 0.8678) top1 0.2796 wdl 0.7794 mlh 81.7 | val loss 3.8581 (p 2.4804, v 1.3778) top1 0.3167 wdl 0.7532 mlh 86.4 | lr 2.85e-03 | 341.5s
+  -> nouveau best.pt (val loss -0.6933)
+époque   2/4 | train loss 3.1480 (p 2.3825, v 0.7655) top1 0.3528 wdl 0.8240 mlh 87.1 | val loss 3.2260 (p 2.3318, v 0.8943) top1 0.3697 wdl 0.7407 mlh 91.4 | lr 1.85e-03 | 326.6s
+  -> nouveau best.pt (val loss -0.7400)
+époque   3/4 | train loss 3.0171 (p 2.2850, v 0.7322) top1 0.3878 wdl 0.8418 mlh 88.4 | val loss 3.2106 (p 2.2740, v 0.9366) top1 0.3912 wdl 0.7732 mlh 89.2 | lr 5.89e-04 | 323.5s
+  -> nouveau best.pt (val loss -0.7778)
+époque   4/4 | train loss 2.9664 (p 2.2482, v 0.7182) top1 0.4038 wdl 0.8509 mlh 88.2 | val loss 2.9648 (p 2.2468, v 0.7180) top1 0.4064 wdl 0.8495 mlh 88.1 | lr 3.00e-05 | 325.4s
+  -> nouveau best.pt (val loss -0.8311)
+=== 2026-12-02T15:35:17Z | DONE S_small_ib6_64_s42 ===
+=== 2026-12-02T15:35:17Z | START S_small_res5_64_s42 (variant=small_res5_64 seed=42 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 200 (train 195, val 5) | variante small_res5_64 | device cuda | amp True
+paramètres: 461,704
+époque   1/4 | train loss 3.4273 (p 2.5651, v 0.8622) top1 0.2941 wdl 0.7814 mlh 87.0 | val loss 5.0067 (p 2.4382, v 2.5685) top1 0.3398 wdl 0.5463 mlh 94.1 | lr 2.85e-03 | 310.1s
+  -> nouveau best.pt (val loss -0.6129)
+époque   2/4 | train loss 3.0535 (p 2.3052, v 0.7484) top1 0.3793 wdl 0.8325 mlh 85.5 | val loss 3.3109 (p 2.2750, v 1.0360) top1 0.3877 wdl 0.7104 mlh 83.8 | lr 1.85e-03 | 312.7s
+  -> nouveau best.pt (val loss -0.7429)
+époque   3/4 | train loss 2.9547 (p 2.2336, v 0.7211) top1 0.4068 wdl 0.8494 mlh 85.2 | val loss 3.0892 (p 2.2248, v 0.8644) top1 0.4155 wdl 0.7782 mlh 85.4 | lr 5.89e-04 | 311.4s
+  -> nouveau best.pt (val loss -0.8046)
+époque   4/4 | train loss 2.9083 (p 2.1997, v 0.7086) top1 0.4225 wdl 0.8580 mlh 85.8 | val loss 2.9123 (p 2.2007, v 0.7116) top1 0.4239 wdl 0.8548 mlh 85.5 | lr 3.00e-05 | 322.3s
+  -> nouveau best.pt (val loss -0.8513)
+=== 2026-12-02T15:56:34Z | DONE S_small_res5_64_s42 ===
+=== 2026-12-02T15:56:34Z | START S_small_res6_56_s42 (variant=small_res6_56 seed=42 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 200 (train 195, val 5) | variante small_res6_56 | device cuda | amp True
+paramètres: 427,334
+/usr/local/lib/python3.11/dist-packages/torch/optim/lr_scheduler.py:216: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+époque   1/4 | train loss 3.4188 (p 2.5629, v 0.8559) top1 0.2955 wdl 0.7838 mlh 80.7 | val loss 3.4080 (p 2.3820, v 1.0260) top1 0.3491 wdl 0.7808 mlh 84.3 | lr 2.85e-03 | 335.4s
+  -> nouveau best.pt (val loss -0.7395)
+époque   2/4 | train loss 3.0519 (p 2.3056, v 0.7463) top1 0.3789 wdl 0.8338 mlh 83.6 | val loss 3.6033 (p 2.2784, v 1.3249) top1 0.3869 wdl 0.6263 mlh 85.5 | lr 1.85e-03 | 324.3s
+époque   3/4 | train loss 2.9541 (p 2.2331, v 0.7210) top1 0.4066 wdl 0.8495 mlh 83.3 | val loss 3.1477 (p 2.2277, v 0.9200) top1 0.4090 wdl 0.7638 mlh 81.9 | lr 5.89e-04 | 331.9s
+  -> nouveau best.pt (val loss -0.7909)
+époque   4/4 | train loss 2.9081 (p 2.1996, v 0.7085) top1 0.4224 wdl 0.8581 mlh 82.7 | val loss 2.9108 (p 2.2010, v 0.7099) top1 0.4243 wdl 0.8553 mlh 83.1 | lr 3.00e-05 | 334.5s
+  -> nouveau best.pt (val loss -0.8519)
+=== 2026-12-02T16:19:01Z | DONE S_small_res6_56_s42 ===
+=== 2026-12-02T16:19:01Z | START S_small_res6_64_s42 (variant=small_res6_64 seed=42 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 200 (train 195, val 5) | variante small_res6_64 | device cuda | amp True
+paramètres: 536,712
+époque   1/4 | train loss 3.4021 (p 2.5448, v 0.8573) top1 0.3002 wdl 0.7830 mlh 88.8 | val loss 3.4128 (p 2.3638, v 1.0489) top1 0.3602 wdl 0.7254 mlh 88.4 | lr 2.85e-03 | 323.1s
+  -> nouveau best.pt (val loss -0.7229)
+époque   2/4 | train loss 3.0275 (p 2.2848, v 0.7427) top1 0.3869 wdl 0.8360 mlh 84.9 | val loss 3.3585 (p 2.2538, v 1.1047) top1 0.4037 wdl 0.7359 mlh 81.4 | lr 1.85e-03 | 319.6s
+  -> nouveau best.pt (val loss -0.7716)
+époque   3/4 | train loss 2.9336 (p 2.2160, v 0.7176) top1 0.4141 wdl 0.8518 mlh 84.5 | val loss 3.0223 (p 2.2074, v 0.8149) top1 0.4211 wdl 0.7978 mlh 83.2 | lr 5.89e-04 | 327.8s
+  -> nouveau best.pt (val loss -0.8200)
+époque   4/4 | train loss 2.8897 (p 2.1835, v 0.7062) top1 0.4304 wdl 0.8598 mlh 84.7 | val loss 2.9100 (p 2.1868, v 0.7232) top1 0.4303 wdl 0.8482 mlh 84.9 | lr 3.00e-05 | 336.7s
+  -> nouveau best.pt (val loss -0.8544)
+=== 2026-12-02T16:41:09Z | DONE S_small_res6_64_s42 ===
+=== 2026-12-02T16:41:09Z | START S_small_res8_64_s42 (variant=small_res8_64 seed=42 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 200 (train 195, val 5) | variante small_res8_64 | device cuda | amp True
+paramètres: 686,728
+/usr/local/lib/python3.11/dist-packages/torch/optim/lr_scheduler.py:216: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+époque   1/4 | train loss 3.3831 (p 2.5347, v 0.8484) top1 0.3038 wdl 0.7874 mlh 81.1 | val loss 3.7713 (p 2.3823, v 1.3890) top1 0.3580 wdl 0.6943 mlh 92.6 | lr 2.85e-03 | 322.9s
+  -> nouveau best.pt (val loss -0.7052)
+époque   2/4 | train loss 3.0380 (p 2.2866, v 0.7513) top1 0.3860 wdl 0.8312 mlh 85.6 | val loss 2.9867 (p 2.2480, v 0.7387) top1 0.4044 wdl 0.8351 mlh 85.5 | lr 1.85e-03 | 337.1s
+  -> nouveau best.pt (val loss -0.8220)
+époque   3/4 | train loss 2.9276 (p 2.2066, v 0.7209) top1 0.4178 wdl 0.8493 mlh 85.9 | val loss 3.0493 (p 2.1946, v 0.8547) top1 0.4275 wdl 0.8162 mlh 83.5 | lr 5.89e-04 | 327.7s
+  -> nouveau best.pt (val loss -0.8356)
+époque   4/4 | train loss 2.8752 (p 2.1690, v 0.7062) top1 0.4363 wdl 0.8597 mlh 86.6 | val loss 2.8950 (p 2.1728, v 0.7222) top1 0.4369 wdl 0.8502 mlh 87.3 | lr 3.00e-05 | 321.8s
+  -> nouveau best.pt (val loss -0.8620)
+=== 2026-12-02T17:03:19Z | DONE S_small_res8_64_s42 ===
+=== 2026-12-02T17:03:19Z | Sélection des 2 finalistes small_* pour la 2e graine ===
+=== 2026-12-02T17:03:19Z | 4. PHASE 3 : 2e graine (101) sur les 2 finalistes : small_res8_64 small_res6_64 ===
+=== 2026-12-02T17:03:19Z | START S_small_res8_64_s101 (variant=small_res8_64 seed=101 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 200 (train 195, val 5) | variante small_res8_64 | device cuda | amp True
+paramètres: 686,728
+époque   1/4 | train loss 3.4288 (p 2.5543, v 0.8745) top1 0.2978 wdl 0.7765 mlh 84.0 | val loss 3.3892 (p 2.3879, v 1.0013) top1 0.3543 wdl 0.7606 mlh 82.6 | lr 2.85e-03 | 318.9s
+  -> nouveau best.pt (val loss -0.7346)
+époque   2/4 | train loss 3.0331 (p 2.2846, v 0.7485) top1 0.3864 wdl 0.8325 mlh 81.9 | val loss 4.7446 (p 2.3177, v 2.4270) top1 0.3907 wdl 0.6193 mlh 95.0 | lr 1.85e-03 | 318.5s
+époque   3/4 | train loss 2.9169 (p 2.2002, v 0.7167) top1 0.4197 wdl 0.8521 mlh 79.5 | val loss 2.9039 (p 2.1838, v 0.7201) top1 0.4242 wdl 0.8491 mlh 79.1 | lr 5.89e-04 | 317.0s
+  -> nouveau best.pt (val loss -0.8487)
+époque   4/4 | train loss 2.8674 (p 2.1635, v 0.7040) top1 0.4377 wdl 0.8612 mlh 78.6 | val loss 3.0681 (p 2.1724, v 0.8958) top1 0.4373 wdl 0.8088 mlh 79.4 | lr 3.00e-05 | 319.4s
+=== 2026-12-02T17:24:52Z | DONE S_small_res8_64_s101 ===
+=== 2026-12-02T17:24:52Z | START S_small_res6_64_s101 (variant=small_res6_64 seed=101 lr=3e-3 wdl=1.0 extra='--warmup-epochs 0.5 --no-decay-bias-bn') ===
+shards: 200 (train 195, val 5) | variante small_res6_64 | device cuda | amp True
+paramètres: 536,712
+époque   1/4 | train loss 3.4162 (p 2.5530, v 0.8632) top1 0.2980 wdl 0.7816 mlh 81.6 | val loss 3.4678 (p 2.3773, v 1.0905) top1 0.3574 wdl 0.7431 mlh 86.3 | lr 2.85e-03 | 320.7s
+  -> nouveau best.pt (val loss -0.7289)
+époque   2/4 | train loss 3.0526 (p 2.3015, v 0.7511) top1 0.3809 wdl 0.8311 mlh 81.5 | val loss 3.1635 (p 2.2699, v 0.8936) top1 0.3911 wdl 0.7816 mlh 83.9 | lr 1.85e-03 | 320.3s
+  -> nouveau best.pt (val loss -0.7819)
+époque   3/4 | train loss 2.9482 (p 2.2253, v 0.7229) top1 0.4103 wdl 0.8478 mlh 81.2 | val loss 2.9341 (p 2.2069, v 0.7272) top1 0.4202 wdl 0.8453 mlh 82.0 | lr 5.89e-04 | 324.6s
+  -> nouveau best.pt (val loss -0.8428)
+époque   4/4 | train loss 2.8989 (p 2.1893, v 0.7095) top1 0.4270 wdl 0.8570 mlh 81.9 | val loss 2.9911 (p 2.1940, v 0.7971) top1 0.4288 wdl 0.8149 mlh 82.4 | lr 3.00e-05 | 320.4s
+=== 2026-12-02T17:46:39Z | DONE S_small_res6_64_s101 ===
+=== 2026-12-02T17:46:39Z | 5. Synthèse complète ===
+=== PHASE 1 : TUNING (5M, 4 ep) ===
+  T6_wdl1          ep=4 top1=40.29% wdl=83.61% pol=2.2546 wdl_l=0.7429
+  T3_warm_lr3      ep=4 top1=39.10% wdl=84.49% pol=2.2876 wdl_l=0.7254
+  T5_lr45          ep=4 top1=39.31% wdl=83.84% pol=2.2828 wdl_l=0.7383
+  T4_lr2           ep=4 top1=38.76% wdl=83.33% pol=2.2970 wdl_l=0.7518
+  T1_base_v1       ep=4 top1=38.28% wdl=77.75% pol=2.2965 wdl_l=0.9294
+  T2_arch_v2       ep=4 top1=37.29% wdl=77.50% pol=2.3406 wdl_l=0.9257
+
+=== PHASE 2 & 3 : CRIBLAGE (10M, 4 ep) ===
+  S_small_res8_64_s42    ep=4 top1=43.69% wdl=85.02% pol=2.1728 wdl_l=0.7222
+  S_small_res6_64_s42    ep=4 top1=43.03% wdl=84.82% pol=2.1868 wdl_l=0.7232
+  S_small_res6_56_s42    ep=4 top1=42.43% wdl=85.53% pol=2.2010 wdl_l=0.7099
+  S_small_res5_64_s42    ep=4 top1=42.39% wdl=85.48% pol=2.2007 wdl_l=0.7116
+  S_small_res8_64_s101   ep=3 top1=42.42% wdl=84.91% pol=2.1838 wdl_l=0.7201
+  S_small_res6_64_s101   ep=3 top1=42.02% wdl=84.53% pol=2.2069 wdl_l=0.7272
+  S_small_ib6_64_s42     ep=4 top1=40.64% wdl=84.95% pol=2.2468 wdl_l=0.7180
+  S_nano_ib48_s42        ep=4 top1=38.71% wdl=83.84% pol=2.2979 wdl_l=0.7361
+
+=== 2026-12-02T17:46:39Z | ALL DONE ===

@@ -1,0 +1,5 @@
+best.pt (nano_ib48, 0.11 M params)
+  positions évaluées : 100000
+  top-1 policy       : 40.98 %
+  exactitude WDL     : 82.75 %
+  inférence (CPU)    : 0.96 ms/position

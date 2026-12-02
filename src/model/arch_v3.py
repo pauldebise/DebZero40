@@ -157,11 +157,11 @@ class HybridPolicyHead(nn.Module):
 class ValueHead(nn.Module):
     """Trois sorties WDL et une sortie « nombre de coups restants »."""
 
-    def __init__(self, channels: int, hidden: int = 64):
+    def __init__(self, channels: int, hidden: int = 64, val_channels: int = 1):
         super().__init__()
-        self.conv = nn.Conv2d(channels, 1, 1, bias=False)
-        self.bn = nn.BatchNorm2d(1)
-        self.fc1 = nn.Linear(BOARD * BOARD, hidden)
+        self.conv = nn.Conv2d(channels, val_channels, 1, bias=False)
+        self.bn = nn.BatchNorm2d(val_channels)
+        self.fc1 = nn.Linear(val_channels * BOARD * BOARD, hidden)
         self.fc2 = nn.Linear(hidden, 4)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -189,6 +189,9 @@ class V3Config:
     head_dim: int = 32
     block: str = "ib"
     context: int = 0
+    context_mid: bool = False
+    value_channels: int = 1
+    value_hidden: int = 64
     planes: int = 17
     policy_size: int = POLICY_SIZE
     extras: dict = field(default_factory=dict)
@@ -208,7 +211,9 @@ class DebZeroV3(nn.Module):
             nn.SiLU(),
         )
         trunk = []
-        for _ in range(cfg.blocks):
+        mid_idx = cfg.blocks // 2
+        mid_inserted = False
+        for i in range(cfg.blocks):
             if cfg.block == "ib":
                 trunk.append(InvertedBottleneck(cfg.filters, cfg.kernel, cfg.expand, cfg.se))
             elif cfg.block == "res":
@@ -216,7 +221,11 @@ class DebZeroV3(nn.Module):
                 trunk.append(ResidualBlock(cfg.filters, use_se=cfg.se))
             else:
                 raise ValueError(f"bloc inconnu : {cfg.block!r}")
-        for _ in range(cfg.context):
+            if cfg.context_mid and cfg.context >= 1 and not mid_inserted and (i + 1) == mid_idx:
+                trunk.append(GlobalContext(cfg.filters))
+                mid_inserted = True
+        rem_ctx = cfg.context - (1 if mid_inserted else 0)
+        for _ in range(max(0, rem_ctx)):
             trunk.append(GlobalContext(cfg.filters))
         self.trunk = nn.Sequential(*trunk)
 
@@ -229,7 +238,8 @@ class DebZeroV3(nn.Module):
         else:
             raise ValueError(f"tête inconnue : {cfg.head!r}")
 
-        self.value = ValueHead(cfg.filters)
+        self.value = ValueHead(cfg.filters, hidden=cfg.value_hidden,
+                               val_channels=cfg.value_channels)
 
     def forward(self, x: torch.Tensor, legal_mask: torch.Tensor | None = None):
         x = x.permute(0, 3, 1, 2).contiguous()   # NHWC -> NCHW
@@ -278,6 +288,25 @@ PRESETS = {
                            head="bilinear", head_dim=40, block="res", context=1),
     "small_res4": V3Config(name="small_res4", blocks=4, filters=56, expand=1, kernel=3,
                            head="bilinear", head_dim=40, block="res", context=1),
+    # Criblage small v2 : vrai palier au-dessus de nano (0,64 à 1,13 ms sur le VPS),
+    # tête de valeur élargie (8 canaux, 128 cachés) et contexte global au milieu du tronc.
+    "small_res5_64_v1": V3Config(name="small_res5_64_v1", blocks=5, filters=64, expand=1, kernel=3,
+                                 head="bilinear", head_dim=48, block="res", context=1),
+    "small_res5_64": V3Config(name="small_res5_64", blocks=5, filters=64, expand=1, kernel=3,
+                              head="bilinear", head_dim=48, block="res", context=1,
+                              context_mid=True, value_channels=8, value_hidden=128),
+    "small_res6_56": V3Config(name="small_res6_56", blocks=6, filters=56, expand=1, kernel=3,
+                              head="bilinear", head_dim=40, block="res", context=1,
+                              context_mid=True, value_channels=8, value_hidden=128),
+    "small_res6_64": V3Config(name="small_res6_64", blocks=6, filters=64, expand=1, kernel=3,
+                              head="bilinear", head_dim=48, block="res", context=1,
+                              context_mid=True, value_channels=8, value_hidden=128),
+    "small_res8_64": V3Config(name="small_res8_64", blocks=8, filters=64, expand=1, kernel=3,
+                              head="bilinear", head_dim=48, block="res", context=1,
+                              context_mid=True, value_channels=8, value_hidden=128),
+    "small_ib6_64": V3Config(name="small_ib6_64", blocks=6, filters=64, expand=3, kernel=5,
+                             head="bilinear", head_dim=48, block="ib", context=1,
+                             context_mid=True, value_channels=8, value_hidden=128),
     "medium": V3Config(name="medium", blocks=9, filters=72, expand=3, kernel=5,
                        head="bilinear", head_dim=48, context=1),
     "large": V3Config(name="large", blocks=12, filters=112, expand=4, kernel=5,

@@ -1,0 +1,5 @@
+best.pt (small_res3, 0.19 M params)
+  positions évaluées : 100000
+  top-1 policy       : 43.57 %
+  exactitude WDL     : 85.98 %
+  inférence (CPU)    : 2.22 ms/position
