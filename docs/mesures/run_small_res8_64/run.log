@@ -1,0 +1,127 @@
+=== 2026-12-02T19:39:31Z | START run final small_res8_64 (20 M, 24 époques) ===
+NVIDIA RTX 2000 Ada Generation, 16380 MiB
+torch 2.4.1+cu124 cuda 12.4
+shards: 400 (train 395, val 5) | variante small_res8_64 | device cuda | amp True
+paramètres: 686,728
+/usr/local/lib/python3.11/dist-packages/torch/optim/lr_scheduler.py:216: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+époque   1/24 | train loss 3.2365 (p 2.4300, v 0.8066) top1 0.3383 wdl 0.8063 mlh 84.3 | val loss 4.6326 (p 2.3473, v 2.2852) top1 0.3848 wdl 0.6440 mlh 118.0 | lr 3.00e-03 | 828.3s
+  -> nouveau best.pt (val loss -0.7068)
+époque   2/24 | train loss 2.9296 (p 2.2083, v 0.7213) top1 0.4151 wdl 0.8492 mlh 86.8 | val loss 3.3830 (p 2.2098, v 1.1733) top1 0.4181 wdl 0.7606 mlh 89.6 | lr 2.97e-03 | 825.8s
+  -> nouveau best.pt (val loss -0.7984)
+époque   3/24 | train loss 2.8671 (p 2.1626, v 0.7044) top1 0.4338 wdl 0.8615 mlh 85.2 | val loss 2.9360 (p 2.1621, v 0.7739) top1 0.4351 wdl 0.7997 mlh 82.7 | lr 2.92e-03 | 825.8s
+  -> nouveau best.pt (val loss -0.8350)
+époque   4/24 | train loss 2.8404 (p 2.1425, v 0.6979) top1 0.4427 wdl 0.8665 mlh 83.4 | val loss 2.8540 (p 2.1484, v 0.7055) top1 0.4366 wdl 0.8559 mlh 81.8 | lr 2.84e-03 | 826.1s
+  -> nouveau best.pt (val loss -0.8646)
+époque   5/24 | train loss 2.8249 (p 2.1304, v 0.6945) top1 0.4479 wdl 0.8692 mlh 82.3 | val loss 3.6229 (p 2.1628, v 1.4601) top1 0.4375 wdl 0.6823 mlh 81.9 | lr 2.74e-03 | 825.1s
+époque   6/24 | train loss 2.8142 (p 2.1221, v 0.6922) top1 0.4516 wdl 0.8711 mlh 81.8 | val loss 2.8258 (p 2.1281, v 0.6978) top1 0.4477 wdl 0.8656 mlh 80.8 | lr 2.62e-03 | 826.9s
+  -> nouveau best.pt (val loss -0.8806)
+époque   7/24 | train loss 2.8054 (p 2.1153, v 0.6901) top1 0.4546 wdl 0.8730 mlh 81.4 | val loss 2.8208 (p 2.1265, v 0.6943) top1 0.4490 wdl 0.8643 mlh 80.7 | lr 2.47e-03 | 825.7s
+  -> nouveau best.pt (val loss -0.8811)
+époque   8/24 | train loss 2.7982 (p 2.1097, v 0.6885) top1 0.4571 wdl 0.8742 mlh 81.1 | val loss 2.8319 (p 2.1217, v 0.7102) top1 0.4508 wdl 0.8593 mlh 80.2 | lr 2.31e-03 | 825.7s
+époque   9/24 | train loss 2.7922 (p 2.1049, v 0.6874) top1 0.4593 wdl 0.8752 mlh 80.9 | val loss 2.8098 (p 2.1156, v 0.6942) top1 0.4525 wdl 0.8599 mlh 80.0 | lr 2.14e-03 | 825.3s
+  -> nouveau best.pt (val loss -0.8824)
+époque  10/24 | train loss 2.7868 (p 2.1005, v 0.6862) top1 0.4612 wdl 0.8761 mlh 80.7 | val loss 3.0525 (p 2.1214, v 0.9311) top1 0.4527 wdl 0.8037 mlh 79.8 | lr 1.95e-03 | 825.8s
+époque  11/24 | train loss 2.7815 (p 2.0964, v 0.6852) top1 0.4635 wdl 0.8771 mlh 80.6 | val loss 2.9810 (p 2.1183, v 0.8627) top1 0.4559 wdl 0.7901 mlh 79.1 | lr 1.76e-03 | 827.3s
+époque  12/24 | train loss 2.7765 (p 2.0924, v 0.6841) top1 0.4655 wdl 0.8779 mlh 80.5 | val loss 3.0625 (p 2.1108, v 0.9517) top1 0.4542 wdl 0.8191 mlh 79.5 | lr 1.56e-03 | 828.1s
+époque  13/24 | train loss 2.7718 (p 2.0885, v 0.6832) top1 0.4672 wdl 0.8786 mlh 80.4 | val loss 2.8024 (p 2.1025, v 0.7000) top1 0.4597 wdl 0.8585 mlh 79.4 | lr 1.37e-03 | 826.8s
+  -> nouveau best.pt (val loss -0.8889)
+époque  14/24 | train loss 2.7669 (p 2.0847, v 0.6822) top1 0.4693 wdl 0.8795 mlh 80.4 | val loss 2.7856 (p 2.0981, v 0.6875) top1 0.4617 wdl 0.8716 mlh 79.6 | lr 1.17e-03 | 826.6s
+  -> nouveau best.pt (val loss -0.8975)
+époque  15/24 | train loss 2.7624 (p 2.0811, v 0.6813) top1 0.4711 wdl 0.8802 mlh 80.3 | val loss 3.3474 (p 2.1089, v 1.2385) top1 0.4606 wdl 0.7648 mlh 79.7 | lr 9.81e-04 | 831.2s
+époque  16/24 | train loss 2.7580 (p 2.0775, v 0.6805) top1 0.4730 wdl 0.8810 mlh 80.3 | val loss 2.7665 (p 2.0888, v 0.6776) top1 0.4656 wdl 0.8774 mlh 79.4 | lr 8.01e-04 | 826.1s
+  -> nouveau best.pt (val loss -0.9043)
+époque  17/24 | train loss 2.7536 (p 2.0740, v 0.6797) top1 0.4752 wdl 0.8816 mlh 80.3 | val loss 2.7762 (p 2.0890, v 0.6872) top1 0.4689 wdl 0.8662 mlh 79.5 | lr 6.34e-04 | 826.5s
+époque  18/24 | train loss 2.7494 (p 2.0707, v 0.6788) top1 0.4770 wdl 0.8823 mlh 80.3 | val loss 2.7983 (p 2.0872, v 0.7111) top1 0.4684 wdl 0.8618 mlh 79.4 | lr 4.83e-04 | 833.4s
+époque  19/24 | train loss 2.7456 (p 2.0676, v 0.6780) top1 0.4790 wdl 0.8830 mlh 80.3 | val loss 2.7556 (p 2.0802, v 0.6754) top1 0.4703 wdl 0.8793 mlh 79.5 | lr 3.50e-04 | 832.1s
+  -> nouveau best.pt (val loss -0.9099)
+époque  20/24 | train loss 2.7421 (p 2.0648, v 0.6773) top1 0.4807 wdl 0.8836 mlh 80.3 | val loss 2.7544 (p 2.0789, v 0.6755) top1 0.4721 wdl 0.8793 mlh 79.5 | lr 2.37e-04 | 827.2s
+  -> nouveau best.pt (val loss -0.9117)
+époque  21/24 | train loss 2.7390 (p 2.0624, v 0.6766) top1 0.4823 wdl 0.8842 mlh 80.3 | val loss 2.7790 (p 2.0816, v 0.6974) top1 0.4733 wdl 0.8693 mlh 79.5 | lr 1.48e-04 | 826.8s
+époque  22/24 | train loss 2.7365 (p 2.0604, v 0.6760) top1 0.4835 wdl 0.8847 mlh 80.3 | val loss 2.7465 (p 2.0743, v 0.6722) top1 0.4742 wdl 0.8812 mlh 79.5 | lr 8.28e-05 | 827.6s
+  -> nouveau best.pt (val loss -0.9148)
+époque  23/24 | train loss 2.7345 (p 2.0590, v 0.6755) top1 0.4844 wdl 0.8851 mlh 80.3 | val loss 2.7465 (p 2.0738, v 0.6726) top1 0.4750 wdl 0.8813 mlh 79.5 | lr 4.32e-05 | 827.0s
+  -> nouveau best.pt (val loss -0.9156)
+époque  24/24 | train loss 2.7334 (p 2.0582, v 0.6752) top1 0.4849 wdl 0.8854 mlh 80.3 | val loss 2.7452 (p 2.0733, v 0.6719) top1 0.4753 wdl 0.8813 mlh 79.5 | lr 3.00e-05 | 825.5s
+  -> nouveau best.pt (val loss -0.9159)
+=== 2026-12-03T01:12:09Z | Export ONNX ===
+/usr/local/lib/python3.11/dist-packages/torch/onnx/symbolic_opset9.py:5715: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/torch/onnx/_internal/onnx_proto_utils.py", line 220, in _add_onnxscript_fn
+    import onnx
+ModuleNotFoundError: No module named 'onnx'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/DebZero40/src/train/export_onnx.py", line 152, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/DebZero40/src/train/export_onnx.py", line 147, in main
+    export_onnx(args.checkpoint, args.out, opset=args.opset)
+  File "/workspace/DebZero40/src/train/export_onnx.py", line 78, in export_onnx
+    torch.onnx.export(
+  File "/usr/local/lib/python3.11/dist-packages/torch/onnx/utils.py", line 551, in export
+    _export(
+  File "/usr/local/lib/python3.11/dist-packages/torch/onnx/utils.py", line 1722, in _export
+    proto = onnx_proto_utils._add_onnxscript_fn(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/onnx/_internal/onnx_proto_utils.py", line 222, in _add_onnxscript_fn
+    raise errors.OnnxExporterError("Module onnx is not installed!") from e
+torch.onnx.errors.OnnxExporterError: Module onnx is not installed!
+export best KO
+/usr/local/lib/python3.11/dist-packages/torch/onnx/symbolic_opset9.py:5715: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/torch/onnx/_internal/onnx_proto_utils.py", line 220, in _add_onnxscript_fn
+    import onnx
+ModuleNotFoundError: No module named 'onnx'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/DebZero40/src/train/export_onnx.py", line 152, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/DebZero40/src/train/export_onnx.py", line 147, in main
+    export_onnx(args.checkpoint, args.out, opset=args.opset)
+  File "/workspace/DebZero40/src/train/export_onnx.py", line 78, in export_onnx
+    torch.onnx.export(
+  File "/usr/local/lib/python3.11/dist-packages/torch/onnx/utils.py", line 551, in export
+    _export(
+  File "/usr/local/lib/python3.11/dist-packages/torch/onnx/utils.py", line 1722, in _export
+    proto = onnx_proto_utils._add_onnxscript_fn(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/onnx/_internal/onnx_proto_utils.py", line 222, in _add_onnxscript_fn
+    raise errors.OnnxExporterError("Module onnx is not installed!") from e
+torch.onnx.errors.OnnxExporterError: Module onnx is not installed!
+export last KO
+total 23038
+drwxrwxrwx  2 root root 2001867 Dec  2 19:54 .
+drwxrwxrwx 15 root root 2006758 Dec  2 19:39 ..
+-rw-rw-rw-  1 root root 2795739 Dec  3 01:12 best.pt
+-rw-rw-rw-  1 root root 2804678 Dec  3 01:12 best_combined.pt
+-rw-rw-rw-  1 root root 2804384 Dec  3 01:12 best_policy.pt
+-rw-rw-rw-  1 root root 2803943 Dec  3 01:12 best_wdl.pt
+-rw-rw-rw-  1 root root   12713 Dec  3 01:12 history.jsonl
+-rw-rw-rw-  1 root root 8349679 Dec  3 01:12 last.pt
+-rw-rw-rw-  1 root root    9219 Dec  3 01:12 run.log
+=== 2026-12-03T01:12:13Z | Évaluation des deux checkpoints sur la validation ===
+--- best ---
+best.pt (small_res8_64, 0.69 M params)
+  positions évaluées : 100000
+  top-1 policy       : 48.94 %
+  exactitude WDL     : 87.77 %
+  inférence (CPU)    : 1.19 ms/position
+--- last ---
+last.pt (small_res8_64, 0.69 M params)
+  positions évaluées : 100000
+  top-1 policy       : 48.94 %
+  exactitude WDL     : 87.77 %
+  inférence (CPU)    : 1.16 ms/position
+=== 2026-12-03T01:16:26Z | ALL DONE ===
