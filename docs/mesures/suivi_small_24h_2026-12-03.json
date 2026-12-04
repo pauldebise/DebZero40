@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-12-04T10:51:16.190607+00:00",
+  "deploy_ts": "2026-12-03T10:47:41+00:00",
+  "nano_baseline_window": [
+    "2026-12-01T15:14:32+00:00",
+    "2026-12-03T10:47:40+00:00"
+  ],
+  "baseline_ratings": {
+    "bullet": {
+      "rating": 1923,
+      "rd": 45,
+      "games": 5492
+    },
+    "blitz": {
+      "rating": 1896,
+      "rd": 45,
+      "games": 11049
+    },
+    "rapid": {
+      "rating": 2065,
+      "rd": 45,
+      "games": 5213
+    },
+    "classical": {
+      "rating": 1942,
+      "rd": 47,
+      "games": 2198
+    }
+  },
+  "ratings_now": {
+    "bullet": {
+      "rating": 2044,
+      "rd": 45,
+      "games": 5517,
+      "delta": 121,
+      "new_rated": 25
+    },
+    "blitz": {
+      "rating": 2018,
+      "rd": 45,
+      "games": 11076,
+      "delta": 122,
+      "new_rated": 27
+    },
+    "rapid": {
+      "rating": 2089,
+      "rd": 45,
+      "games": 5222,
+      "delta": 24,
+      "new_rated": 9
+    },
+    "classical": {
+      "rating": 1942,
+      "rd": 47,
+      "games": 2198,
+      "delta": 0,
+      "new_rated": 0
+    }
+  },
+  "small": {
+    "summary": {
+      "total": 122,
+      "finished": 119,
+      "wins": 97,
+      "losses": 16,
+      "draws": 6,
+      "aborted": 2,
+      "in_progress": 1,
+      "outoftime_losses": [],
+      "by_speed": {
+        "blitz": {
+          "V": 41,
+          "D": 8,
+          "N": 4,
+          "outoftime": 0
+        },
+        "rapid": {
+          "V": 7,
+          "D": 2,
+          "N": 0,
+          "outoftime": 0
+        },
+        "bullet": {
+          "V": 49,
+          "D": 6,
+          "N": 2,
+          "outoftime": 0
+        }
+      },
+      "by_color": {
+        "white": {
+          "V": 49,
+          "D": 5,
+          "N": 5
+        },
+        "black": {
+          "V": 48,
+          "D": 11,
+          "N": 1
+        }
+      }
+    },
+    "moves": {
+      "count": 7654,
+      "ponderhits": 3828,
+      "nodes_median": 1498,
+      "nps_median": 544,
+      "seldepth_median": 8.0,
+      "wall_ms_median": 2432,
+      "ph_ratio_median": 0.0639,
+      "ph_ratio_max": 0.3614,
+      "ph_over_25pct": 2
+    },
+    "errors": 0,
+    "unexpected_restarts": [
+      "2026-12-03T16:14:32.732000+00:00"
+    ]
+  },
+  "nano": {
+    "summary": {
+      "total": 82,
+      "finished": 82,
+      "wins": 55,
+      "losses": 14,
+      "draws": 13,
+      "aborted": 0,
+      "in_progress": 0,
+      "outoftime_losses": [],
+      "by_speed": {
+        "rapid": {
+          "V": 15,
+          "D": 4,
+          "N": 3,
+          "outoftime": 0
+        },
+        "blitz": {
+          "V": 25,
+          "D": 9,
+          "N": 7,
+          "outoftime": 0
+        },
+        "bullet": {
+          "V": 13,
+          "D": 0,
+          "N": 2,
+          "outoftime": 0
+        },
+        "classical": {
+          "V": 2,
+          "D": 1,
+          "N": 1,
+          "outoftime": 0
+        }
+      },
+      "by_color": {
+        "white": {
+          "V": 34,
+          "D": 7,
+          "N": 9
+        },
+        "black": {
+          "V": 21,
+          "D": 7,
+          "N": 4
+        }
+      }
+    },
+    "moves": {
+      "count": 5352,
+      "ponderhits": 2497,
+      "nodes_median": 3764,
+      "nps_median": 853,
+      "seldepth_median": 9.0,
+      "wall_ms_median": 3896,
+      "ph_ratio_median": 0.0559,
+      "ph_ratio_max": 34.0,
+      "ph_over_25pct": 9
+    },
+    "errors": 6,
+    "restarts": 2
+  }
+}
