@@ -33,13 +33,15 @@ def parse_go_params(command_list):
     params = {
         "wtime": None, "btime": None, "winc": 0, "binc": 0,
         "movestogo": 0, "movetime": None, "ponder": False,
-        "nodes": None, "searchmoves": None,
+        "infinite": False, "nodes": None, "searchmoves": None,
     }
 
     it = iter(command_list[1:])
     for arg in it:
         if arg == "ponder":
             params["ponder"] = True
+        elif arg == "infinite":
+            params["infinite"] = True
         elif arg == "moves":
             break
         elif arg == "searchmoves":
@@ -123,7 +125,7 @@ def main():
         print("--------------------------------------------------")
         sys.exit(1)
 
-    current_syzygy_path = None
+    current_syzygy_path = os.environ.get("DEBZERO_SYZYGY_PATH") or None
     search = Search(net, threads=1, syzygy_path=current_syzygy_path)
     state_board = chess.Board()
 
@@ -131,7 +133,7 @@ def main():
         try:
             command = input()
         except (EOFError, KeyboardInterrupt):
-            search.stop_search()
+            search.close()
             break
 
         if not command.strip():
@@ -155,21 +157,22 @@ def main():
 
             if name == "netpath":
                 if value and value not in ("<empty>", netpath):
-                    search.stop_search()
                     try:
-                        net = load_net(value)
+                        new_net = load_net(value)
+                    except Exception as e:  # noqa: BLE001
+                        print(f"info string Failed to load net from {value}: {e}", flush=True)
+                    else:
+                        search.close()
+                        net = new_net
                         netpath = value
                         search = Search(net, syzygy_path=current_syzygy_path)
                         print(f"info string Successfully loaded net from {value}", flush=True)
-                    except Exception as e:  # noqa: BLE001
-                        print(f"info string Failed to load net from {value}: {e}", flush=True)
 
             elif name == "syzygypath":
                 new_path = None if value in ("", "<empty>") else value
-                if new_path != current_syzygy_path:
-                    search.stop_search()
-                    current_syzygy_path = new_path
-                    search = Search(net, syzygy_path=new_path)
+                search.close()
+                current_syzygy_path = new_path
+                search = Search(net, syzygy_path=new_path)
 
             elif name == "threads":
                 # Conservé pour la compatibilité : le moteur est mono-thread par conception
@@ -196,13 +199,13 @@ def main():
             search.start(state_board, params)
 
         elif cmd == "stop":
-            search.stop_search()
+            search.stop_search(emit_pending=True)
 
         elif cmd == "ponderhit":
             search.ponderhit()
 
         elif cmd in ("quit", "exit"):
-            search.stop_search()
+            search.close()
             break
 
 

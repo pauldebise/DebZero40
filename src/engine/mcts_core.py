@@ -160,12 +160,16 @@ class MCTS:
         mate_heuristic: bool = True,
         dirichlet_alpha: float = 0.3,
         dirichlet_epsilon: float = 0.25,
+        terminal_probe: Optional[Callable[[chess.Board], Optional[np.ndarray]]] = None,
     ):
         self.evaluate = evaluate
         self.c_puct = c_puct
         self.mate_heuristic = mate_heuristic
         self.dirichlet_alpha = dirichlet_alpha
         self.dirichlet_epsilon = dirichlet_epsilon
+        # Sondage exact des finales (Syzygy) : appelé sur les feuilles, il
+        # renvoie une distribution WDL ou None si la position n'est pas couverte.
+        self.terminal_probe = terminal_probe
         self.root: Optional[Node] = None
         self.root_key: Optional[int] = None
         self.nodes_visited = 0
@@ -254,6 +258,13 @@ class MCTS:
             return Draw
         if board.move_stack and repetition_count(board):
             return Draw
+
+        if self.terminal_probe is not None:
+            exact = self.terminal_probe(board)
+            if exact is not None:
+                # Position couverte par les tables : valeur exacte, pas
+                # d'expansion (le réseau n'a rien à y ajouter).
+                return exact
 
         wdl = self._expand(node, board, legal)
 

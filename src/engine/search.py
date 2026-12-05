@@ -20,6 +20,7 @@ import chess
 import numpy as np
 
 from src.engine.mcts_core import MCTS, wdl_to_cp
+from src.engine.syzygy import SyzygyProbe
 from src.utils.net_wrapper import NetWrapper
 
 
@@ -114,8 +115,29 @@ class Search:
     PONDERHIT_LATENCY_MS = 100   # latence entre le coup adverse et le ponderhit
 
     def __init__(self, net: Optional[NetWrapper], threads: int = 1, syzygy_path: Optional[str] = None):
+        self.probe: Optional[SyzygyProbe] = None
+        if syzygy_path:
+            try:
+                probe = SyzygyProbe(syzygy_path)
+                if probe.usable:
+                    self.probe = probe
+                    print(f"info string Syzygy: {probe.describe()} ({probe.path})", flush=True)
+                else:
+                    probe.close()
+                    print(f"info string Syzygy: aucune table exploitable dans {syzygy_path}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"info string Syzygy path invalide ({syzygy_path}): {e}", flush=True)
+
         self.evaluator = NetEvaluator(net) if net is not None else None
-        self.mcts = MCTS(self.evaluator, dirichlet_epsilon=0.0) if self.evaluator else None
+        self.mcts = (
+            MCTS(
+                self.evaluator,
+                dirichlet_epsilon=0.0,
+                terminal_probe=self._tb_value if self.probe is not None else None,
+            )
+            if self.evaluator
+            else None
+        )
         self.stop_event = threading.Event()
         self.thread: Optional[threading.Thread] = None
         self.budget = TimeBudget()
@@ -123,38 +145,46 @@ class Search:
         self.board: Optional[chess.Board] = None
         self.threads = threads
         self.tb_hits = 0
-        self.tablebase = None
         self.syzygy_path = syzygy_path
-        if syzygy_path:
-            try:
-                self.tablebase = chess.syzygy.open_tablebase(syzygy_path)
-                print(f"info string Syzygy Tablebases found at {syzygy_path}", flush=True)
-            except Exception:
-                print("info string Warning: Syzygy path not valid", flush=True)
+        self._pending_ponder_move: Optional[chess.Move] = None
 
     # ---------------------------------------------------------------- syzygy
+    def _tb_value(self, board: chess.Board):
+        """Sonde exacte pour les feuilles du MCTS (None hors tables)."""
+        if self.probe is None:
+            return None
+        # Même garde que pour la racine : un premier mmap de table 5 pièces
+        # coûte 136–173 ms, à éviter quand le budget du coup est déjà serré.
+        if (
+            not self.budget.is_pondering
+            and self.budget.allocated_time < 0.20
+            and self.probe.is_cold_heavy(board)
+        ):
+            return None
+        value = self.probe.value(board)
+        if value is not None:
+            self.tb_hits += 1
+        return value
+
     def syzygy_move(self, board: chess.Board) -> Optional[chess.Move]:
-        if self.tablebase is None or board.occupied.bit_count() > 5:
+        """Coup exact à la racine, ou None si la position n'est pas couverte."""
+        if self.probe is None:
             return None
-        best_move = None
-        best = (-9, 0, 0)
         try:
-            for move in board.legal_moves:
-                board.push(move)
-                try:
-                    wdl = self.tablebase.get_wdl(board)
-                    dtz = self.tablebase.get_dtz(board)
-                finally:
-                    board.pop()
-                if wdl is None or dtz is None:
-                    continue
-                score = (-wdl, -abs(dtz) if wdl <= 0 else -abs(dtz))
-                if score > best:
-                    best = score
-                    best_move = move
-        except Exception:
+            move = self.probe.best_move(board)
+        except Exception as e:  # noqa: BLE001
+            print(f"info string syzygy error: {type(e).__name__}: {e}", flush=True)
             return None
-        return best_move
+        if move is not None:
+            self.tb_hits += 1
+        return move
+
+    def close(self):
+        self.stop_search()
+        self._pending_ponder_move = None
+        if self.probe is not None:
+            self.probe.close()
+            self.probe = None
 
     # ---------------------------------------------------------------- recherche
     def _should_stop(self) -> bool:
@@ -245,36 +275,68 @@ class Search:
             out += f" ponder {ponder.uci()}"
         print(out, flush=True)
 
+    def _emit_tb_root(self, move: chess.Move):
+        dt_ms = int(max(perf_counter() - self.budget.timer_start, 0.0) * 1000)
+        print(
+            f"info depth 0 nodes 0 nps 0 tbhits 1 time {dt_ms} pv {move.uci()}",
+            flush=True,
+        )
+        self._emit(move, None)
+
     def start(self, board: chess.Board, params: dict):
         self.stop_search()
         self.stop_event.clear()
+        self.tb_hits = 0
         self.board = board.copy(stack=True)
-        self.budget.is_pondering = bool(params.get("ponder"))
+        is_ponder = bool(params.get("ponder"))
+        is_infinite = bool(params.get("infinite"))
+        deferred = is_ponder or is_infinite
+        self.budget.is_pondering = is_ponder
         self.budget.timer_start = perf_counter()
         # Horloge du dernier `go` : indispensable au ponderhit, où le `go` d'origine
         # n'est plus disponible.
         self._go_params = dict(params)
         self.budget.allocated_time = (
-            float("inf") if self.budget.is_pondering
+            float("inf") if deferred
             else self.budget.allocate(params, board.turn)
         )
 
-        tb = self.syzygy_move(self.board)
-        if tb is not None:
-            self.tb_hits += 1
-            self._emit(tb, None)
-            return
+        # Garde temps froid : le premier mmap d'une table 5 pièces coûte
+        # 136–173 ms ; sous 200 ms de budget, on laisse le MCTS jouer. Les
+        # tables 3-4 pièces sont assez petites pour être sondées à froid, et
+        # une table déjà chargée coûte ~1 ms même en zeitnot.
+        heavy = self.probe is not None and self.probe.is_cold_heavy(self.board)
+        if deferred or not heavy or self.budget.allocated_time >= 0.20:
+            tb = self.syzygy_move(self.board)
+            if tb is not None:
+                if deferred:
+                    self._pending_ponder_move = tb
+                    return
+                self._emit_tb_root(tb)
+                return
 
         max_nodes = params.get("nodes")
         self.thread = threading.Thread(target=self._run, args=(self.board, max_nodes), daemon=True)
         self.thread.start()
 
-    def stop_search(self):
+    def stop_search(self, emit_pending: bool = False):
+        pending = self._pending_ponder_move
+        self._pending_ponder_move = None
+        if pending is not None and emit_pending:
+            self.budget.is_pondering = False
+            self._emit_tb_root(pending)
         if self.thread is not None and self.thread.is_alive():
             self.stop_event.set()
             self.thread.join()
 
     def ponderhit(self):
+        if self._pending_ponder_move is not None:
+            move = self._pending_ponder_move
+            self._pending_ponder_move = None
+            self.budget.is_pondering = False
+            self.budget.timer_start = perf_counter()
+            self._emit_tb_root(move)
+            return
         if not self.budget.is_pondering:
             return
         self.budget.is_pondering = False
