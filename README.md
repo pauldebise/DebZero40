@@ -19,6 +19,14 @@
 **DebZero** is an experimental chess engine built to explore AlphaZero-style reinforcement learning.
 It is live on [Lichess](https://lichess.org/@/debzero), where it has played more than **27,000 games** and currently holds around **2100 in bullet and rapid**. The engine runs on a Netcup VPS (2 vCPUs) at roughly **550 nodes per second**.
 
+## Demo
+
+<p align="center">
+  <img src="docs/assets/debzero-demo.gif" alt="DebZero (Black) checkmates Z-O_AspenLabs in a 10+0 rapid game" width="420">
+</p>
+
+*DebZero (Black, 2082) vs Z-O_AspenLabs (2131), 10+0 rapid — final attack and mate on move 32. [View the game on Lichess](https://lichess.org/PIXbFsX0).*
+
 ## Key features
 
 * **Monte Carlo Tree Search (MCTS):** the search is guided by the network's policy and value predictions.
