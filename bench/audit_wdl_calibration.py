@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--out-json", default="docs/mesures/calibration_wdl_nano_ib48.json")
     ap.add_argument("--out-png", default="docs/mesures/calibration_wdl_nano_ib48.png")
     ap.add_argument("--batch", type=int, default=4096)
+    ap.add_argument("--titre", default="Calibration WDL")
     args = ap.parse_args()
 
     shards = sorted(glob.glob(os.path.join(args.shards, "*.npz")))
@@ -179,8 +180,7 @@ def main():
 
     # Figure : fiabilité + distribution de la CE + par shard + par phase.
     fig, axes = plt.subplots(2, 2, figsize=(13, 9), dpi=160)
-    fig.suptitle("Calibration WDL du nano_ib48 sur 250 000 positions de validation",
-                 fontsize=13, fontweight="bold", x=0.01, ha="left")
+    fig.suptitle(args.titre, fontsize=13, fontweight="bold", x=0.01, ha="left")
 
     ax = axes[0][0]
     ax.plot([0, 1], [0, 1], "--", color="#8c959f", lw=1, label="calibration parfaite")

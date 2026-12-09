@@ -100,6 +100,26 @@ class GlobalContext(nn.Module):
         return x + ctx
 
 
+class VitBlock(nn.Module):
+    """Bloc transformer pré-LN, MLP à expansion 4."""
+
+    def __init__(self, channels: int, heads: int = 8, mlp: int = 4):
+        super().__init__()
+        self.n1 = nn.LayerNorm(channels)
+        self.att = nn.MultiheadAttention(channels, heads, batch_first=True)
+        self.n2 = nn.LayerNorm(channels)
+        self.mlp = nn.Sequential(
+            nn.Linear(channels, channels * mlp),
+            nn.GELU(),
+            nn.Linear(channels * mlp, channels),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.n1(x)
+        x = x + self.att(h, h, h, need_weights=False)[0]
+        return x + self.mlp(self.n2(x))
+
+
 class BilinearPolicyHead(nn.Module):
     """Logit(coup) = <q(case de départ), k(case d'arrivée)> + biais de promotion."""
 
@@ -194,19 +214,31 @@ class V3Config:
     value_hidden: int = 64
     planes: int = 17
     policy_size: int = POLICY_SIZE
+    vit_blocks: int = 0      # nombre de blocs d'attention après le tronc CNN
+    vit_heads: int = 8
+    vit_patch: int = 1       # 1 = 64 jetons, 2 = 16 jetons (grille 4×4)
+    vit_mlp: int = 4
     extras: dict = field(default_factory=dict)
 
 
-#: Budgets visés, en millions d'opérations par position (convention : 1 MAC = 1 op).
-BUDGETS = {"nano": 5.0, "small": 12.0, "medium": 25.0, "large": 70.0}
+#: Budgets de latence visés sur un cœur du VPS, en millisecondes par position.
+#: Les opérations ne prédisent pas les millisecondes : un bloc res 3×3 exécute ~1,7× plus
+#: d'opérations par milliseconde qu'un bloc à goulot inversé. C'est le temps qui décide.
+# Le palier large n'est plus un palier de jeu mais d'évaluation hors ligne.
+LATENCY_BUDGET_MS = {"nano": 0.43, "small": 1.2, "medium": 1.8, "large": 50.0}
 
 
 class DebZeroV3(nn.Module):
     def __init__(self, cfg: V3Config):
         super().__init__()
+        if cfg.vit_patch > 1 and cfg.blocks > 0:
+            raise ValueError(
+                f"vit_patch={cfg.vit_patch} incompatible avec blocks={cfg.blocks} > 0"
+            )
         self.cfg = cfg
+        stem_stride = cfg.vit_patch if cfg.blocks == 0 else 1
         self.stem = nn.Sequential(
-            nn.Conv2d(cfg.planes, cfg.filters, 3, padding=1, bias=False),
+            nn.Conv2d(cfg.planes, cfg.filters, 3, stride=stem_stride, padding=1, bias=False),
             nn.BatchNorm2d(cfg.filters),
             nn.SiLU(),
         )
@@ -229,6 +261,23 @@ class DebZeroV3(nn.Module):
             trunk.append(GlobalContext(cfg.filters))
         self.trunk = nn.Sequential(*trunk)
 
+        if cfg.vit_blocks > 0:
+            grid = BOARD // stem_stride
+            self._vit_grid = grid
+            self.pos_embed = nn.Parameter(torch.zeros(1, grid * grid, cfg.filters))
+            nn.init.trunc_normal_(self.pos_embed, std=0.02)
+            self.vit = nn.Sequential(
+                *[VitBlock(cfg.filters, cfg.vit_heads, cfg.vit_mlp) for _ in range(cfg.vit_blocks)]
+            )
+            self.vit_norm = nn.LayerNorm(cfg.filters)
+            self.vit_up = (
+                nn.ConvTranspose2d(cfg.filters, cfg.filters, 2, stride=2)
+                if grid != BOARD
+                else None
+            )
+        else:
+            self.vit = None
+
         if cfg.head == "bilinear":
             self.policy = BilinearPolicyHead(cfg.filters, cfg.head_dim, cfg.policy_size)
         elif cfg.head == "dense":
@@ -244,6 +293,16 @@ class DebZeroV3(nn.Module):
     def forward(self, x: torch.Tensor, legal_mask: torch.Tensor | None = None):
         x = x.permute(0, 3, 1, 2).contiguous()   # NHWC -> NCHW
         x = self.trunk(self.stem(x))
+        if self.vit is not None:
+            b = x.shape[0]
+            g = self._vit_grid
+            c = self.cfg.filters
+            tokens = x.permute(0, 2, 3, 1).reshape(b, g * g, c)
+            tokens = tokens + self.pos_embed[:, : g * g]
+            tokens = self.vit_norm(self.vit(tokens))
+            x = tokens.reshape(b, g, g, c).permute(0, 3, 1, 2).contiguous()
+            if self.vit_up is not None:
+                x = self.vit_up(x)
 
         logits = self.policy(x).float()
         if legal_mask is not None:
@@ -307,10 +366,37 @@ PRESETS = {
     "small_ib6_64": V3Config(name="small_ib6_64", blocks=6, filters=64, expand=3, kernel=5,
                              head="bilinear", head_dim=48, block="ib", context=1,
                              context_mid=True, value_channels=8, value_hidden=128),
-    "medium": V3Config(name="medium", blocks=9, filters=72, expand=3, kernel=5,
-                       head="bilinear", head_dim=48, context=1),
+    # Palier « medium » : candidats mesurés le 06/12 (bench_arch, 1 cœur, min de 60 passes).
+    # Recette du 02/12 : blocs res 3×3, contexte global au milieu du tronc, valeur 8 canaux.
+    # La profondeur bat la largeur sur ce CPU : 12×64 = 57,6 Mop en 1,78 ms, là où
+    # 10×72 = 60,8 Mop en 2,24 ms et 8×80 = 60,1 Mop en 1,90 ms.
+    "m_res12_64": V3Config(name="m_res12_64", blocks=12, filters=64, expand=1, kernel=3,
+                           head="bilinear", head_dim=48, block="res", context=1,
+                           context_mid=True, value_channels=8, value_hidden=128),
+    "m_res8_80": V3Config(name="m_res8_80", blocks=8, filters=80, expand=1, kernel=3,
+                          head="bilinear", head_dim=48, block="res", context=1,
+                          context_mid=True, value_channels=8, value_hidden=128),
+    "m_res9_80": V3Config(name="m_res9_80", blocks=9, filters=80, expand=1, kernel=3,
+                          head="bilinear", head_dim=56, block="res", context=1,
+                          context_mid=True, value_channels=8, value_hidden=128),
     "large": V3Config(name="large", blocks=12, filters=112, expand=4, kernel=5,
                       head="bilinear", head_dim=64, context=2),
+    # Palier « large » hors contrainte de temps : évaluation hors ligne, plafond 50 ms.
+    "l_res16_128": V3Config(name="l_res16_128", blocks=16, filters=128, expand=1, kernel=3,
+                            block="res", head="bilinear", head_dim=48, context=1,
+                            context_mid=True, value_channels=8, value_hidden=128),
+    "l_hyb_8res_2att_192": V3Config(name="l_hyb_8res_2att_192", blocks=8, filters=192, expand=1,
+                                    kernel=3, block="res", head="bilinear", head_dim=48,
+                                    context=1, context_mid=True, value_channels=8,
+                                    value_hidden=128, vit_blocks=2, vit_heads=6, vit_patch=1),
+    "l_vit_stem_d256_l8": V3Config(name="l_vit_stem_d256_l8", blocks=0, filters=256, expand=1,
+                                   kernel=3, block="res", head="bilinear", head_dim=48,
+                                   context=0, value_channels=8, value_hidden=128,
+                                   vit_blocks=8, vit_heads=8, vit_patch=1),
+    "l_vit16_d384_l10": V3Config(name="l_vit16_d384_l10", blocks=0, filters=384, expand=1,
+                                 kernel=3, block="res", head="bilinear", head_dim=48,
+                                 context=0, value_channels=8, value_hidden=128,
+                                 vit_blocks=10, vit_heads=8, vit_patch=2),
 }
 
 

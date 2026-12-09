@@ -1,0 +1,9 @@
+# Criblage du palier large — 7 tars : 5 d'entraînement (10 M de positions), 1 de sélection,
+# 1 de validation. Sous-ensemble de `large_tars.txt`, même découpage temporel.
+train training-run1-test80-20240401-0017.tar
+train training-run1-test80-20240412-2017.tar
+train training-run1-test80-20240425-0617.tar
+train training-run1-test80-20240507-0217.tar
+train training-run1-test80-20240518-2117.tar
+sel   training-run1-test80-20241208-0817.tar
+val   training-run1-test80-20241220-0417.tar

@@ -1,0 +1,1808 @@
+{
+ "score": 0.4625,
+ "lo": 0.4003880994417755,
+ "hi": 0.5246119005582246,
+ "elo": -26.106692605036564,
+ "results": [
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 52,
+   "nodes_a": 12203,
+   "nodes_b": 2448,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 90,
+   "nodes_a": 18015,
+   "nodes_b": 3105,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 113,
+   "nodes_a": 20993,
+   "nodes_b": 3277,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 71,
+   "nodes_a": 10553,
+   "nodes_b": 1732,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 146,
+   "nodes_a": 23573,
+   "nodes_b": 4185,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 240,
+   "nodes_a": 48650,
+   "nodes_b": 7735,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 71,
+   "nodes_a": 10741,
+   "nodes_b": 1727,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 113,
+   "nodes_a": 19137,
+   "nodes_b": 3229,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 121,
+   "nodes_a": 23081,
+   "nodes_b": 3716,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 80,
+   "nodes_a": 19814,
+   "nodes_b": 3129,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 113,
+   "nodes_a": 19611,
+   "nodes_b": 3280,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 95,
+   "nodes_a": 14529,
+   "nodes_b": 2288,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 48,
+   "nodes_a": 9392,
+   "nodes_b": 1410,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 114,
+   "nodes_a": 19613,
+   "nodes_b": 3319,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 131,
+   "nodes_a": 23959,
+   "nodes_b": 3895,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 113,
+   "nodes_a": 18426,
+   "nodes_b": 3310,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 121,
+   "nodes_a": 31723,
+   "nodes_b": 7202,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 139,
+   "nodes_a": 29885,
+   "nodes_b": 5197,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 76,
+   "nodes_a": 14836,
+   "nodes_b": 2204,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 64,
+   "nodes_a": 9864,
+   "nodes_b": 1732,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 218,
+   "nodes_a": 44823,
+   "nodes_b": 7724,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 85,
+   "nodes_a": 14451,
+   "nodes_b": 2591,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 55,
+   "nodes_a": 12672,
+   "nodes_b": 1977,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 130,
+   "nodes_a": 22183,
+   "nodes_b": 3822,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 133,
+   "nodes_a": 23245,
+   "nodes_b": 3574,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 158,
+   "nodes_a": 39936,
+   "nodes_b": 6179,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 59,
+   "nodes_a": 8798,
+   "nodes_b": 1686,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 248,
+   "nodes_a": 41486,
+   "nodes_b": 7273,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 43,
+   "nodes_a": 6713,
+   "nodes_b": 1157,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 169,
+   "nodes_a": 36558,
+   "nodes_b": 5814,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 146,
+   "nodes_a": 24824,
+   "nodes_b": 4066,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 276,
+   "nodes_a": 45701,
+   "nodes_b": 7672,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 60,
+   "nodes_a": 11770,
+   "nodes_b": 1843,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 159,
+   "nodes_a": 32990,
+   "nodes_b": 8131,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 154,
+   "nodes_a": 28115,
+   "nodes_b": 4627,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 176,
+   "nodes_a": 36458,
+   "nodes_b": 6153,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 79,
+   "nodes_a": 16888,
+   "nodes_b": 2843,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 242,
+   "nodes_a": 56235,
+   "nodes_b": 8051,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 80,
+   "nodes_a": 14019,
+   "nodes_b": 2349,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 87,
+   "nodes_a": 15156,
+   "nodes_b": 2711,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 69,
+   "nodes_a": 9851,
+   "nodes_b": 1582,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 99,
+   "nodes_a": 17266,
+   "nodes_b": 2881,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 113,
+   "nodes_a": 22389,
+   "nodes_b": 3528,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 119,
+   "nodes_a": 19225,
+   "nodes_b": 2954,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 49,
+   "nodes_a": 9732,
+   "nodes_b": 1517,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 80,
+   "nodes_a": 24159,
+   "nodes_b": 4064,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 84,
+   "nodes_a": 23915,
+   "nodes_b": 4544,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 123,
+   "nodes_a": 22596,
+   "nodes_b": 3287,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 7,
+   "nodes_a": 0,
+   "nodes_b": 0,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 7,
+   "nodes_a": 0,
+   "nodes_b": 0,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 194,
+   "nodes_a": 44125,
+   "nodes_b": 6974,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 83,
+   "nodes_a": 14333,
+   "nodes_b": 2322,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 9,
+   "nodes_a": 893,
+   "nodes_b": 136,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 9,
+   "nodes_a": 719,
+   "nodes_b": 151,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 93,
+   "nodes_a": 16492,
+   "nodes_b": 2596,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 156,
+   "nodes_a": 36652,
+   "nodes_b": 5333,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 97,
+   "nodes_a": 19391,
+   "nodes_b": 2636,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 131,
+   "nodes_a": 36548,
+   "nodes_b": 4912,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 110,
+   "nodes_a": 23859,
+   "nodes_b": 4620,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 79,
+   "nodes_a": 16169,
+   "nodes_b": 2487,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 137,
+   "nodes_a": 28093,
+   "nodes_b": 4481,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 120,
+   "nodes_a": 23084,
+   "nodes_b": 3662,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 207,
+   "nodes_a": 38311,
+   "nodes_b": 6041,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 55,
+   "nodes_a": 8254,
+   "nodes_b": 1263,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 182,
+   "nodes_a": 36938,
+   "nodes_b": 5809,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 39,
+   "nodes_a": 6570,
+   "nodes_b": 1146,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 95,
+   "nodes_a": 16138,
+   "nodes_b": 2535,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 93,
+   "nodes_a": 22410,
+   "nodes_b": 6526,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 129,
+   "nodes_a": 26117,
+   "nodes_b": 3658,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 85,
+   "nodes_a": 15608,
+   "nodes_b": 2557,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 73,
+   "nodes_a": 17379,
+   "nodes_b": 2431,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 219,
+   "nodes_a": 49281,
+   "nodes_b": 9204,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 141,
+   "nodes_a": 37107,
+   "nodes_b": 5921,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 141,
+   "nodes_a": 28677,
+   "nodes_b": 4372,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 111,
+   "nodes_a": 18496,
+   "nodes_b": 3253,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 91,
+   "nodes_a": 14178,
+   "nodes_b": 2155,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 103,
+   "nodes_a": 15785,
+   "nodes_b": 2391,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 119,
+   "nodes_a": 20370,
+   "nodes_b": 3279,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 273,
+   "nodes_a": 57520,
+   "nodes_b": 10088,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 37,
+   "nodes_a": 14137,
+   "nodes_b": 1484,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 93,
+   "nodes_a": 29701,
+   "nodes_b": 5090,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 101,
+   "nodes_a": 15717,
+   "nodes_b": 2849,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 90,
+   "nodes_a": 19830,
+   "nodes_b": 2976,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 83,
+   "nodes_a": 14694,
+   "nodes_b": 2287,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 211,
+   "nodes_a": 38004,
+   "nodes_b": 5918,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 103,
+   "nodes_a": 18164,
+   "nodes_b": 2856,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 155,
+   "nodes_a": 31145,
+   "nodes_b": 4746,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 85,
+   "nodes_a": 14735,
+   "nodes_b": 2256,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 97,
+   "nodes_a": 25490,
+   "nodes_b": 4025,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 148,
+   "nodes_a": 31644,
+   "nodes_b": 4657,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 83,
+   "nodes_a": 16569,
+   "nodes_b": 2781,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 118,
+   "nodes_a": 23884,
+   "nodes_b": 3930,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 140,
+   "nodes_a": 26289,
+   "nodes_b": 4077,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 85,
+   "nodes_a": 14264,
+   "nodes_b": 2571,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 77,
+   "nodes_a": 15589,
+   "nodes_b": 3136,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 95,
+   "nodes_a": 19246,
+   "nodes_b": 2943,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 55,
+   "nodes_a": 9786,
+   "nodes_b": 1611,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 42,
+   "nodes_a": 7539,
+   "nodes_b": 1459,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 158,
+   "nodes_a": 28735,
+   "nodes_b": 4964,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 80,
+   "nodes_a": 21493,
+   "nodes_b": 2431,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 95,
+   "nodes_a": 17831,
+   "nodes_b": 2871,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 146,
+   "nodes_a": 35998,
+   "nodes_b": 9816,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 105,
+   "nodes_a": 16270,
+   "nodes_b": 2527,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 133,
+   "nodes_a": 19648,
+   "nodes_b": 3207,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 147,
+   "nodes_a": 27985,
+   "nodes_b": 4486,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 140,
+   "nodes_a": 23928,
+   "nodes_b": 3738,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 118,
+   "nodes_a": 20047,
+   "nodes_b": 3466,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 212,
+   "nodes_a": 43002,
+   "nodes_b": 6419,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 62,
+   "nodes_a": 9536,
+   "nodes_b": 1420,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 190,
+   "nodes_a": 31677,
+   "nodes_b": 5070,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 106,
+   "nodes_a": 18630,
+   "nodes_b": 3053,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 178,
+   "nodes_a": 31850,
+   "nodes_b": 5462,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 109,
+   "nodes_a": 20356,
+   "nodes_b": 3405,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 85,
+   "nodes_a": 13602,
+   "nodes_b": 2422,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 157,
+   "nodes_a": 35806,
+   "nodes_b": 5047,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 273,
+   "nodes_a": 55486,
+   "nodes_b": 16095,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 100,
+   "nodes_a": 16869,
+   "nodes_b": 2692,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 134,
+   "nodes_a": 20543,
+   "nodes_b": 3561,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 125,
+   "nodes_a": 25062,
+   "nodes_b": 3885,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 119,
+   "nodes_a": 20649,
+   "nodes_b": 3274,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 141,
+   "nodes_a": 23282,
+   "nodes_b": 3887,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 38,
+   "nodes_a": 18900,
+   "nodes_b": 7997,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 212,
+   "nodes_a": 62222,
+   "nodes_b": 9880,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 71,
+   "nodes_a": 13336,
+   "nodes_b": 2404,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 76,
+   "nodes_a": 13431,
+   "nodes_b": 2375,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 62,
+   "nodes_a": 9731,
+   "nodes_b": 1747,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 218,
+   "nodes_a": 40672,
+   "nodes_b": 13093,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 122,
+   "nodes_a": 22861,
+   "nodes_b": 3828,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 113,
+   "nodes_a": 24751,
+   "nodes_b": 3734,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 83,
+   "nodes_a": 16298,
+   "nodes_b": 2688,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 118,
+   "nodes_a": 22116,
+   "nodes_b": 3498,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 69,
+   "nodes_a": 11834,
+   "nodes_b": 1858,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 143,
+   "nodes_a": 26770,
+   "nodes_b": 4416,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 53,
+   "nodes_a": 8663,
+   "nodes_b": 1448,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 60,
+   "nodes_a": 12198,
+   "nodes_b": 1867,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 130,
+   "nodes_a": 32281,
+   "nodes_b": 10603,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 90,
+   "nodes_a": 16590,
+   "nodes_b": 2807,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 86,
+   "nodes_a": 22541,
+   "nodes_b": 7549,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 140,
+   "nodes_a": 22790,
+   "nodes_b": 3759,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 158,
+   "nodes_a": 28627,
+   "nodes_b": 4507,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 240,
+   "nodes_a": 42079,
+   "nodes_b": 7605,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 94,
+   "nodes_a": 26302,
+   "nodes_b": 6851,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 91,
+   "nodes_a": 23179,
+   "nodes_b": 3674,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 101,
+   "nodes_a": 18621,
+   "nodes_b": 3151,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 64,
+   "nodes_a": 20716,
+   "nodes_b": 2401,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 81,
+   "nodes_a": 22028,
+   "nodes_b": 5687,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 114,
+   "nodes_a": 22372,
+   "nodes_b": 3596,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 170,
+   "nodes_a": 42907,
+   "nodes_b": 5771,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 87,
+   "nodes_a": 13907,
+   "nodes_b": 2243,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 99,
+   "nodes_a": 16581,
+   "nodes_b": 2753,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 116,
+   "nodes_a": 19468,
+   "nodes_b": 3087,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 72,
+   "nodes_a": 11536,
+   "nodes_b": 2142,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 89,
+   "nodes_a": 18210,
+   "nodes_b": 3017,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 117,
+   "nodes_a": 22030,
+   "nodes_b": 3818,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 91,
+   "nodes_a": 15819,
+   "nodes_b": 2506,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 128,
+   "nodes_a": 25178,
+   "nodes_b": 4414,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 136,
+   "nodes_a": 23915,
+   "nodes_b": 3822,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 27,
+   "nodes_a": 3524,
+   "nodes_b": 532,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 104,
+   "nodes_a": 25070,
+   "nodes_b": 2877,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 133,
+   "nodes_a": 28736,
+   "nodes_b": 6075,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 71,
+   "nodes_a": 10470,
+   "nodes_b": 1751,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 67,
+   "nodes_a": 10210,
+   "nodes_b": 1690,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 130,
+   "nodes_a": 24423,
+   "nodes_b": 3772,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 141,
+   "nodes_a": 23578,
+   "nodes_b": 3651,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 97,
+   "nodes_a": 16744,
+   "nodes_b": 2666,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 61,
+   "nodes_a": 18084,
+   "nodes_b": 1781,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 99,
+   "nodes_a": 16733,
+   "nodes_b": 2659,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 230,
+   "nodes_a": 41976,
+   "nodes_b": 6399,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 146,
+   "nodes_a": 28108,
+   "nodes_b": 4570,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 119,
+   "nodes_a": 19540,
+   "nodes_b": 3105,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 135,
+   "nodes_a": 26673,
+   "nodes_b": 4199,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 103,
+   "nodes_a": 19426,
+   "nodes_b": 3090,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 99,
+   "nodes_a": 25033,
+   "nodes_b": 3925,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 86,
+   "nodes_a": 16144,
+   "nodes_b": 2418,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 123,
+   "nodes_a": 19214,
+   "nodes_b": 3261,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 88,
+   "nodes_a": 14235,
+   "nodes_b": 2515,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 19,
+   "nodes_a": 9678,
+   "nodes_b": 1214,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 150,
+   "nodes_a": 26947,
+   "nodes_b": 4367,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 105,
+   "nodes_a": 19018,
+   "nodes_b": 3044,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 116,
+   "nodes_a": 21552,
+   "nodes_b": 3761,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 181,
+   "nodes_a": 35239,
+   "nodes_b": 5701,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 79,
+   "nodes_a": 24196,
+   "nodes_b": 9361,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 127,
+   "nodes_a": 28039,
+   "nodes_b": 4626,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 121,
+   "nodes_a": 21565,
+   "nodes_b": 3509,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 127,
+   "nodes_a": 28174,
+   "nodes_b": 6633,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 196,
+   "nodes_a": 31469,
+   "nodes_b": 5226,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 91,
+   "nodes_a": 16080,
+   "nodes_b": 2531,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 69,
+   "nodes_a": 18573,
+   "nodes_b": 5382,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 66,
+   "nodes_a": 16423,
+   "nodes_b": 2538,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 79,
+   "nodes_a": 15785,
+   "nodes_b": 2433,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 122,
+   "nodes_a": 19991,
+   "nodes_b": 3341,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 101,
+   "nodes_a": 19050,
+   "nodes_b": 3177,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 103,
+   "nodes_a": 21773,
+   "nodes_b": 3656,
+   "b_white": false
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 178,
+   "nodes_a": 38360,
+   "nodes_b": 5563,
+   "b_white": false
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 67,
+   "nodes_a": 12309,
+   "nodes_b": 1962,
+   "b_white": true
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 59,
+   "nodes_a": 11515,
+   "nodes_b": 2010,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "black",
+   "detail": "",
+   "plies": 126,
+   "nodes_a": 24720,
+   "nodes_b": 4095,
+   "b_white": true
+  },
+  {
+   "pts": 1.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 117,
+   "nodes_a": 22706,
+   "nodes_b": 3938,
+   "b_white": true
+  },
+  {
+   "pts": 0.5,
+   "outcome": "draw",
+   "detail": "",
+   "plies": 267,
+   "nodes_a": 54491,
+   "nodes_b": 8608,
+   "b_white": false
+  },
+  {
+   "pts": 0.0,
+   "outcome": "white",
+   "detail": "",
+   "plies": 197,
+   "nodes_a": 37555,
+   "nodes_b": 5844,
+   "b_white": false
+  }
+ ]
+}

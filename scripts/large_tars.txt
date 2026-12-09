@@ -1,0 +1,26 @@
+# Jeu du palier large — 22 tars test80 de 2024, ~2 M de positions chacun (~44 M au total).
+# Découpage temporel : entraînement d'avril à novembre, sélection et validation en décembre,
+# disjointes de l'entraînement et du tar d'évaluation externe (20240405-0017, jamais utilisé ici).
+# Format : split nom.tar
+train training-run1-test80-20240401-0017.tar
+train training-run1-test80-20240412-2017.tar
+train training-run1-test80-20240425-0617.tar
+train training-run1-test80-20240507-0217.tar
+train training-run1-test80-20240518-2117.tar
+train training-run1-test80-20240530-1717.tar
+train training-run1-test80-20240611-1517.tar
+train training-run1-test80-20240623-1117.tar
+train training-run1-test80-20240705-0717.tar
+train training-run1-test80-20240717-0317.tar
+train training-run1-test80-20240728-2317.tar
+train training-run1-test80-20240809-1917.tar
+train training-run1-test80-20240821-1517.tar
+train training-run1-test80-20240902-1117.tar
+train training-run1-test80-20240914-0717.tar
+train training-run1-test80-20240926-0217.tar
+train training-run1-test80-20241007-2217.tar
+train training-run1-test80-20241019-1817.tar
+train training-run1-test80-20241031-1417.tar
+train training-run1-test80-20241126-0517.tar
+sel   training-run1-test80-20241208-0817.tar
+val   training-run1-test80-20241220-0417.tar

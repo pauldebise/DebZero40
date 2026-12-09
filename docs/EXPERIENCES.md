@@ -27,12 +27,18 @@ Règles :
 | 03/12 | duel `small_res8_64` contre `nano_ib48`, 200 parties à 1 s/coup sur le VPS | 0 $ | 66,0 % [60,0–72,0], +115 Elo [+70 ; +164], 1,72× moins de nœuds ; 79,5 % avec les Blancs contre 52,5 % avec les Noirs | adopté pour la production ; confirme que la qualité par nœud compense la lenteur |
 | 03-04/12 | suivi 24 h de `small_res8_64` en production Lichess, 119 parties | 0 $ | 84,0 % de score (Blancs 87,3 %, Noirs 80,8 %) contre 75,0 % pour `nano_ib48` ; +121 Elo bullet, +122 blitz ; 0 pendule, 0 erreur moteur | validé ; l'écart de 9 points n'est pas significatif seul (p ≈ 0,12), c'est le duel qui tranche |
 | 05/12 | finales Syzygy 3-4-5 (WDL+DTZ, 290 fichiers, 984 Mo) intégrées au moteur | 0 $ | `best_move` racine 0,7–1,4 ms à chaud, 40–140 ms au premier mmap ; MCTS 6 pièces : ~3 560 nps tables chaudes contre ~3 314 sans, 19–38 feuilles exactes ; KQvK mat en 7 plies, KBNvK en 51, KPvK nulle en 100 demi-coups | le sondage exact est rentable dès que la table est chaude (il remplace l'inférence du réseau sur les feuilles) ; garde de 200 ms sur le premier accès 5 pièces pour ne jamais perdre au temps |
+| 06-07/12 | palier `medium` : criblage 3 candidats (10 M × 4 époques, 2 graines sur les 2 finalistes), run complet `m_res12_64` (20 M × 20 époques), duel 200 parties ; pod RTX 2000 Ada 10 h 06 | 2,26 $ | criblage 44,57 % contre 43,33 % pour le témoin `small` ; run 48,46 % top-1 en validation mais **48,59 % en externe** contre 48,94 % pour `small` ; duel 50,5 % [44,2–56,8], +3 Elo [−40 ; +47], 1,31× moins de nœuds | pas d'adoption : le gain de qualité est exactement mangé par la perte de nœuds. À cette échelle, ajouter de la capacité ne se paie plus |
+| 07/12 | phase 0 du palier `large` hors ligne : blocs d'attention (`VitBlock`), tronc hybride, 4 presets, tests et export ONNX | 0 $ | 4 architectures exportées sans erreur (écart torch/ONNX ≤ 1e-10) : `l_res16_128` 4,90 M / 304 MMAC / 10,7 ms, `l_hyb_8res_2att_192` 6,42 M / 403 / 14,0, `l_vit_stem_d256_l8` 6,46 M / 423 / 14,8, `l_vit16_d384_l10` 18,49 M / 288 / 14,0 | les MAC prédisent la latence d'une architecture à l'autre (28 à 29 MMAC/ms), sauf le ViT à 16 jetons (20,6) ; le comptage par crochets du premier jet sous-estimait les ViT d'un facteur 1,5, le budget de mission passe de 15–21 $ à 21–30 $ |
+| 07/12 | phase 1 du palier `large` : débit d'entraînement réel des candidats (L4, faute de carte Ada et de volume réseau montable) | 0,35 $ | 5 813 pos/s pour le CNN de 4,9 M, 4 678 pour l'hybride, 4 724 pour le ViT à 16 jetons, 2 842 pour le ViT à 64 jetons, contre 7 633 pour `small` | le surcoût réel d'entraînement est de 1,3 à 2,7 fois, pas 7 à 11 : `small` est limité par le chargement des données, pas par le calcul ; le ViT à 64 jetons est écarté ; le prix de la carte (0,28 contre 0,69 $/h) pèse plus que le choix d'architecture |
+| 07/12 | préparation des données du palier `large` : `scripts/prep_large.py` (téléchargement et conversion en pipeline), jeu de 22 tars, découpage temporel | 0 $ | test de bout en bout sur un tar : 1,14 Go téléchargé, 30 000 positions converties en 12 min (11 de réseau), 1 353 octets par position, reprise après interruption et répertoire `fit` vérifiés ; lecture 7 045 pos/s par cœur | le streaming en direct est écarté — dix époques demanderaient 380 Go et un membre `.gz` ne se déplace pas ; le préchargement pipeliné tient en 55 min pour 22 tars, et le volume réseau n'est plus nécessaire |
+| 07-08/12 | criblage du palier `large` : 3 candidats à 10 M × 4 époques, 2ᵉ graine sur les 2 finalistes ; deux pods A40 (le premier perdu sur un échec de téléchargement) | 4,78 $ (dont 1,27 $ perdus) | `l_hyb_8res_2att_192` 48,79 % de top-1 sur deux graines (48,67 / 48,91), `l_res16_128` 48,19 % (48,38 / 48,00), `l_vit16_d384_l10` 31,79 % sur une graine ; débits A40 : 12 187 / 9 285 / 9 201 pos/s | l'hybride devance le CNN de 0,6 point — l'ordre de grandeur du bruit de graine, mais il gagne sur les deux ; le ViT de 18,5 M s'effondre faute de données et sort du plan ; l'attention impose l'exporteur dynamo |
+| 08-09/12 | run final du palier `large` hors ligne : `l_hyb_8res_2att_192`, 40 M de positions × 10 époques, export ONNX, évaluation externe et calibration ; pod RTX 3090 21 h 40 | 5,13 $ | top-1 externe **53,35 %** (seuil 52), WDL 89,45 % (seuil 89,5), ECE 1,27 / 0,72 / 1,65 % (seuil 0,5), 16,0 ms sur le VPS ; duel 200 parties : 46,2 % [40,0–52,5], −26 Elo [−70 ; +17], 5,8× moins de nœuds (34 contre 197) | premier palier qui bat nettement `small` en qualité (+4,4 pts de top-1) ; la WDL manque le seuil de 0,05 pt et la calibration échoue (biais pessimiste : 24,3 % de défaites prédites contre 22,6 % observées) ; à temps égal, la lenteur annule le gain — réseau d'analyse hors ligne, pas de production |
 
 ## Ce que ça a coûté jusqu'ici
 
-Environ **19,9 $** de calcul GPU, pour un réseau qui bat la production de 215 Elo — dont
+Environ **32,5 $** de calcul GPU, pour un réseau qui bat la production de 215 Elo — dont
 **7,03 $ perdus** par un pod laissé allumé dix heures après la fin du run clean. Ce poste
-inutile représente presque la moitié de la dépense : le chien de garde qui supprime un pod
+inutile représente plus d'un cinquième de la dépense : le chien de garde qui supprime un pod
 inactif n'est pas une option.
 S'y ajoute le volume réseau `debzero-shards` (4 Go), facturé 0,004 $/h en continu. Le poste
 le plus rentable n'est pas le GPU : c'est le temps passé à mesurer (duel au temps égal,
@@ -49,3 +55,28 @@ criblage à deux graines) qui a évité d'entraîner trois architectures perdant
   perdus, donc impossible d'exporter l'ONNX et de faire l'évaluation externe gratuite qui aurait
   tranché entre deux variantes. Un `best.pt` de 0,7 M paramètres pèse 2,7 Mo : l'inclure dans
   l'archive et exporter l'ONNX **avant** de marquer le run terminé.
+- **Ajouter de la capacité quand le réseau est déjà le poste dominant** : à 0,99 M paramètres,
+  +43 % de paramètres achètent +0,9 point de top-1 et 1,31× moins de nœuds au temps égal, soit
+  +3 Elo dans le bruit. Le levier est passé du réseau au MCTS (0,55 ms par nœud) : mesurer le
+  duel avant de payer un palier plus gros, pas après.
+- **Compter les MAC avec des crochets naïfs** : `out.shape[0] * in_features * out_features`
+  ne compte qu'un jeton sur soixante-quatre pour une couche dense de transformer, et
+  `nn.MultiheadAttention` échappe aux crochets de modules (ses projections sont appelées
+  fonctionnellement). Résultat : 5,5 MMAC annoncés pour un ViT qui en coûte 423. Compter
+  `out.numel() * in_features`, ajouter un crochet dédié à l'attention (4·E² + 2·T·E par jeton),
+  et recouper au moins un modèle à la main.
+- **Télécharger huit tars en parallèle** : le serveur de LC0 renvoie des erreurs HTTP/2
+  (code 92) et des 5xx (code 22) dès qu'on ouvre huit connexions ; quatre flux en HTTP/1.1
+  avec reprises donnent le même débit sans une seule erreur. Un tar perdu arrête la chaîne,
+  et le pod tourne alors à vide jusqu'au chien de garde.
+- **Se fier au processus curl pour juger d'un téléchargement** : le serveur coupe le débit
+  au milieu d'un tar sans fermer la connexion (figé à 1,1 Go, quatre flux à 0,65 Mo/s au lieu
+  de 7). Il faut `-C -`, `--speed-limit 50000 --speed-time 60` et un contrôle de taille contre
+  le `Content-Length`.
+- **Exporter l'attention avec l'exporteur TorchScript** : `aten::_native_multi_head_attention`
+  n'a pas de symbole et l'export échoue ; passer par `dynamo=True`, et lui demander
+  `external_data=False`, sinon les poids partent dans un fichier `.data` que le bot ne charge pas.
+- **Supprimer le pod avant l'évaluation externe** : elle est gratuite sur le VPS mais exige les
+  shards du volume et un interpréteur ; sans pod, il faut en rallumer un. La faire tourner
+  juste après le run, dans la même chaîne — idem pour l'audit de calibration, qui a dû être
+  refait sur les 100 000 positions externes du VPS faute des shards de validation.

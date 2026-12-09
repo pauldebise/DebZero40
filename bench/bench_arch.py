@@ -45,11 +45,23 @@ def count_macs(model: nn.Module, planes: int = 17) -> int:
 
     def linear_hook(module: nn.Linear, inp, out):
         nonlocal total
-        total += out.shape[0] * module.in_features * module.out_features
+        # out peut être (B, T, D) : un produit par élément de sortie, pas par ligne.
+        total += out.numel() * module.in_features
+
+    def attention_hook(module: nn.MultiheadAttention, inp, out):
+        nonlocal total
+        # in_proj (3·E·E par jeton), scores et valeurs (2·T·E par jeton) et out_proj
+        # (E·E par jeton, appelé fonctionnellement : son crochet de nn.Linear ne se déclenche
+        # pas).
+        x = inp[0]
+        b, t, e = x.shape
+        total += b * t * e * 4 * e + 2 * b * t * t * e
 
     for m in model.modules():
         if isinstance(m, nn.Conv2d):
             handles.append(m.register_forward_hook(conv_hook_clean))
+        elif isinstance(m, nn.MultiheadAttention):
+            handles.append(m.register_forward_hook(attention_hook))
         elif isinstance(m, nn.Linear):
             handles.append(m.register_forward_hook(linear_hook))
     model.eval()
@@ -125,7 +137,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+",
                     default=["v3:nano", "v3:nano_dense", "v3:nano_hybrid", "v2:nano", "v2:base"])
-    ap.add_argument("--budget", type=float, default=5.0, help="budget d'opérations visé, en M")
+    ap.add_argument("--budget-ms", type=float, default=None,
+                    help="budget de latence visé, en ms par position (défaut : aucun verdict)")
     args = ap.parse_args()
 
     print(f"{'modèle':18s} {'params':>9s} {'M op':>7s} {'ms/pos':>8s} {'nps':>6s} {'verdict':>10s}")
@@ -136,11 +149,17 @@ def main() -> int:
         macs = count_macs(model, planes)
         ms = export_and_time(model, planes)
         nps = 1000.0 / (ms + OVERHEAD_MS)
-        verdict = "ok" if macs / 1e6 <= args.budget * 1.05 else "hors budget"
+        verdict = ""
+        if args.budget_ms is not None:
+            verdict = "ok" if ms <= args.budget_ms * 1.05 else "hors budget"
         rows.append((spec, params, macs, ms, nps))
         print(f"{spec:18s} {params/1e6:8.2f}M {macs/1e6:7.2f} {ms:8.2f} {nps:6.0f} {verdict:>10s}")
 
-    print(f"\nbudget visé : {args.budget:.1f} M op/position | overhead MCTS retenu : {OVERHEAD_MS:.2f} ms")
+    if args.budget_ms is None:
+        print(f"\noverhead MCTS retenu : {OVERHEAD_MS:.2f} ms")
+    else:
+        print(f"\nbudget visé : {args.budget_ms:.1f} ms/position | "
+              f"overhead MCTS retenu : {OVERHEAD_MS:.2f} ms")
     return 0
 
 

@@ -57,7 +57,7 @@ def style(ax, titre, ylabel=None, xlabel="époque", yformatter=True):
         ax.yaxis.set_major_formatter(FuncFormatter(virgule))
 
 
-def courbes_run(h, out, titre, externe=None):
+def courbes_run(h, out, titre, externe=None, sous_titre=""):
     ep = [r["epoch"] for r in h]
     tr = [r["train"] for r in h]
     va = [r["val"] for r in h]
@@ -65,8 +65,8 @@ def courbes_run(h, out, titre, externe=None):
 
     fig, axes = plt.subplots(2, 3, figsize=(15.5, 8.4), dpi=150)
     fig.suptitle(titre, fontsize=14, fontweight="bold", x=0.01, ha="left")
-    fig.text(0.01, 0.925, "111 790 paramètres  ·  6,35 M opérations  ·  0,46 ms par position sur le VPS  ·  "
-             "distillation LC0, aucun auto-jeu", fontsize=9, color=GRID, ha="left")
+    if sous_titre:
+        fig.text(0.01, 0.925, sous_titre, fontsize=9, color=GRID, ha="left")
 
     # 1. Perte totale
     ax = axes[0][0]
@@ -75,8 +75,8 @@ def courbes_run(h, out, titre, externe=None):
     style(ax, "Perte totale", "perte")
     ax.legend(frameon=False, fontsize=8)
     ax.annotate("la validation est dominée\npar l'oscillation du WDL",
-                xy=(1, va[0]["loss"]), xytext=(4.4, 5.65), fontsize=8,
-                color=VAL, arrowprops=dict(arrowstyle="->", color=VAL, lw=1))
+                xy=(1, va[0]["loss"]), xytext=(0.35, 0.92), textcoords="axes fraction",
+                fontsize=8, color=VAL, arrowprops=dict(arrowstyle="->", color=VAL, lw=1))
 
     # 2. Perte de politique
     ax = axes[0][1]
@@ -219,12 +219,13 @@ def main():
     ap.add_argument("--out", default="docs/mesures/courbes_nano_ib48.png")
     ap.add_argument("--out-compare", default="")
     ap.add_argument("--titre", default="nano_ib48 — 16 époques sur 20 M de positions (LC0)")
+    ap.add_argument("--sous-titre", default="", help="ligne technique sous le titre")
     ap.add_argument("--externe", type=float, default=None,
                     help="top-1 externe (fraction 0-1) à marquer d'une étoile ; omis si absent")
     args = ap.parse_args()
 
     h = charger(args.history)
-    courbes_run(h, args.out, args.titre, args.externe)
+    courbes_run(h, args.out, args.titre, args.externe, args.sous_titre)
     if args.v2 and args.out_compare:
         comparaison(h, charger(args.v2), args.out_compare)
 

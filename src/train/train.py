@@ -470,7 +470,9 @@ def main(argv=None) -> int:
 
     val_loader = None
     if val_shards:
-        val_dataset = ShardDataset(val_shards, planes=17, shuffle=False)
+        val_dataset = ShardDataset(
+            val_shards, planes=17, shuffle=False, max_cached_shards=1
+        )
         val_loader = build_loader(
             val_dataset, args.batch, shuffle=False, workers=args.workers,
             seed=args.seed + 1, device=device,

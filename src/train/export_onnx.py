@@ -68,25 +68,51 @@ def export_onnx(checkpoint_path: str, out_path: str, opset: int = 17) -> str:
     }
     if arch == "v3":
         dynamic_axes["mlh"] = {0: "batch"}
-    kwargs = {}
-    if "dynamo" in inspect.signature(torch.onnx.export).parameters:
-        # Le nouvel exportateur dynamo ne gère pas encore tous les cas opset 17 ;
-        # l'exporteur TorchScript est stable pour ce réseau.
-        kwargs["dynamo"] = False
+    def _export(dynamo: bool) -> None:
+        params = inspect.signature(torch.onnx.export).parameters
+        kwargs = {}
+        if "dynamo" in params:
+            kwargs["dynamo"] = dynamo
+        if dynamo and "external_data" in params:
+            # Sans cela, l'exporteur dynamo écrit les poids dans un fichier .data séparé,
+            # que le bot ne charge pas : on veut un .onnx autonome.
+            kwargs["external_data"] = False
+        with torch.no_grad():
+            torch.onnx.export(
+                model,
+                (dummy_x, dummy_mask),
+                out_path,
+                export_params=True,
+                opset_version=opset,
+                do_constant_folding=True,
+                input_names=["input", "legal_mask"],
+                output_names=output_names,
+                dynamic_axes=dynamic_axes,
+                **kwargs,
+            )
 
-    with torch.no_grad():
-        torch.onnx.export(
-            model,
-            (dummy_x, dummy_mask),
-            out_path,
-            export_params=True,
-            opset_version=opset,
-            do_constant_folding=True,
-            input_names=["input", "legal_mask"],
-            output_names=output_names,
-            dynamic_axes=dynamic_axes,
-            **kwargs,
+    try:
+        # L'exporteur TorchScript est stable pour les réseaux purement convolutifs.
+        _export(False)
+    except Exception as exc:  # noqa: BLE001 — on ne rattrape que le cas de l'attention
+        unsupported = (
+            "UnsupportedOperatorError" in type(exc).__name__
+            or "multi_head_attention" in str(exc)
         )
+        if not unsupported:
+            raise
+        # nn.MultiheadAttention n'a pas de symbole TorchScript : l'exporteur dynamo
+        # décompose l'attention en opérateurs opset standard (requiert onnxscript).
+        _export(True)
+
+    sidecar = out_path + ".data"
+    if os.path.exists(sidecar):
+        # Certaines versions de l'exporteur dynamo écrivent les poids à côté du graphe ;
+        # le bot ne charge qu'un fichier, on les réintègre.
+        import onnx
+
+        onnx.save(onnx.load(out_path), out_path)
+        os.remove(sidecar)
 
     size = os.path.getsize(out_path)
     print(f"ONNX exporté : {out_path} ({size / (1024 * 1024):.2f} Mio, opset {opset})")

@@ -1,6 +1,8 @@
 """Tests de la gamme v3 : formes, masque de légalité, cohérence de la table des coups."""
 from __future__ import annotations
 
+import numpy as np
+import onnxruntime as ort
 import pytest
 import torch
 
@@ -103,3 +105,45 @@ def test_custom_config_builds():
 def test_unknown_head_raises():
     with pytest.raises(ValueError):
         DebZeroV3(V3Config(head="magique"))
+
+
+@pytest.mark.parametrize(
+    "preset",
+    ["l_vit_stem_d256_l8", "l_vit16_d384_l10"],
+)
+def test_vit_export_onnx(tmp_path, preset):
+    model = build_v3(preset, filters=32, vit_blocks=2, vit_heads=4).eval()
+    torch.manual_seed(0)
+    x = torch.randn(2, 8, 8, 17)
+    mask = torch.zeros(2, 1858)
+    mask[:, :30] = 1.0
+    onnx_path = tmp_path / f"{preset}.onnx"
+    torch.onnx.export(
+        model,
+        (x, mask),
+        str(onnx_path),
+        opset_version=17,
+        dynamo=False,
+        input_names=["input", "legal_mask"],
+        output_names=["policy", "wdl", "mlh"],
+        dynamic_axes={
+            "input": {0: "batch"},
+            "legal_mask": {0: "batch"},
+            "policy": {0: "batch"},
+            "wdl": {0: "batch"},
+            "mlh": {0: "batch"},
+        },
+    )
+    sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    ort_policy, ort_wdl, _ = sess.run(
+        None, {"input": x.numpy(), "legal_mask": mask.numpy()}
+    )
+    with torch.no_grad():
+        ref_policy, ref_wdl, _ = model(x, mask)
+    assert np.allclose(ort_policy, ref_policy.numpy(), atol=1e-4)
+    assert np.allclose(ort_wdl, ref_wdl.numpy(), atol=1e-4)
+
+
+def test_vit_patch2_requires_no_cnn_trunk():
+    with pytest.raises(ValueError):
+        build_v3("l_vit16_d384_l10", blocks=1)
