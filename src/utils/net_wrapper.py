@@ -322,7 +322,7 @@ class NetWrapper:
 
 if __name__ == "__main__":
     b = chess.Board()
-    net_path = r"../../nets/N1_10x64/run_10_64_1_fp32.onnx"
+    net_path = r"../../nets/v1/N1_10x64/run_10_64_1_fp32.onnx"
     nw = NetWrapper(net_path, temperature=1)
     warmup = nw.inference(b)
     inference = nw.inference(b)

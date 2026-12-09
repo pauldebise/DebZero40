@@ -10,7 +10,7 @@ import importlib.util
 import chess
 import numpy as np
 
-NET = "nets/N1_10x64/run_10_64_1_fp32.onnx"
+NET = "nets/v1/N1_10x64/run_10_64_1_fp32.onnx"
 
 # --- référence : code d'origine figé dans git (baseline-paul)
 import subprocess

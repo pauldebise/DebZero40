@@ -30,7 +30,7 @@ print("  verrou autour de la descente :", "with self.lock:" in inspect.getsource
 print("\n=== 3. Comportement sur des positions de mat en 1 (threads=1) ===")
 from src.utils.net_wrapper import NetWrapper
 from src.engine.mcts_singlethreaded import MctsGraph as Single
-net = NetWrapper("nets/N1_10x64/run_10_64_1_fp32.onnx", cpu=True)
+net = NetWrapper("nets/v1/N1_10x64/run_10_64_1_fp32.onnx", cpu=True)
 eng = Single(net, syzygy_path=None)
 
 class TM:

@@ -76,7 +76,7 @@ class _TM:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--threads", type=int, default=2)
-    ap.add_argument("--net", default="nets/N1_10x64/run_10_64_1_fp32.onnx")
+    ap.add_argument("--net", default="nets/v1/N1_10x64/run_10_64_1_fp32.onnx")
     ap.add_argument("--seconds", type=float, default=3.0)
     ap.add_argument("--skip-inf", action="store_true")
     a = ap.parse_args()

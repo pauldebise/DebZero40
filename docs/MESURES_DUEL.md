@@ -33,7 +33,7 @@ gros dans un réseau trois fois plus petit.
 ## Premier duel : invalide, et pourquoi
 
 Une première passe avait donné 51,2 % [46,4 – 56,1]. Elle est **à jeter** : le chemin du
-réseau de référence était relatif (`nets/N1_10x64/...`) et `get_absolute_path` ne le
+réseau de référence était relatif (`nets/v1/N1_10x64/...`) et `get_absolute_path` ne le
 résolvait pas. L'option `NetPath` échouait **silencieusement** (seule une ligne
 `info string` l'indiquait) et le moteur gardait son réseau par défaut : les deux camps ont
 joué avec le même réseau. Diagnostic : `bench/match_time.py` avec chemins absolus, plus un

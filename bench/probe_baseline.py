@@ -38,13 +38,13 @@ print("legal dans miroir ?", chess.Move.from_uci("e2e4") in mb.legal_moves)
 
 print("\n=== 4. Policy de réseau : somme sur les coups légaux (départ) ===")
 from src.utils.net_wrapper import NetWrapper
-net = NetWrapper("nets/N1_10x64/run_10_64_1_fp32.onnx", cpu=True)
+net = NetWrapper("nets/v1/N1_10x64/run_10_64_1_fp32.onnx", cpu=True)
 probs, wdl, dt = net.inference(chess.Board())
 s = sum(p for p, m in probs)
 print(f"somme policy sur 20 coups légaux = {s:.4f}, wdl = {[round(float(x),3) for x in wdl]}")
 
 print("\n=== 5. Température appliquée sur la policy (temp=1.5 par défaut) ===")
-net1 = NetWrapper("nets/N1_10x64/run_10_64_1_fp32.onnx", cpu=True, temperature=1.0)
+net1 = NetWrapper("nets/v1/N1_10x64/run_10_64_1_fp32.onnx", cpu=True, temperature=1.0)
 p1, _, _ = net1.inference(chess.Board())
 top = sorted(probs, reverse=True)[:5]
 top1 = sorted(p1, reverse=True)[:5]

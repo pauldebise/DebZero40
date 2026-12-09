@@ -10,7 +10,7 @@ import chess
 import numpy as np
 from time import perf_counter
 
-NET = "nets/N1_10x64/run_10_64_1_fp32.onnx"
+NET = "nets/v1/N1_10x64/run_10_64_1_fp32.onnx"
 
 POSITIONS = {
     "départ": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",

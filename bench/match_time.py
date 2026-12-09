@@ -10,7 +10,7 @@ une en noir : la variance due à l'ouverture disparaît du résultat.
 Exemple :
 
     python bench/match_time.py \
-        --a "python -m src.engine.uci" --a-net nets/N1_6x64/run_6_64_2_fp32.onnx \
+        --a "python -m src.engine.uci" --a-net nets/v1/N1_6x64/run_6_64_2_fp32.onnx \
         --b "python -m src.engine.uci" --b-net nets/v2/nano_full_fp32.onnx \
         --games 200 --movetime-ms 1000 --parallel 16
 """
