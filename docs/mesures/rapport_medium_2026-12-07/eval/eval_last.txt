@@ -1,0 +1,5 @@
+last.pt (m_res12_64, 0.99 M params)
+  positions évaluées : 250000
+  top-1 policy       : 48.59 %
+  exactitude WDL     : 88.15 %
+  inférence (CPU)    : 1.72 ms/position
