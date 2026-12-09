@@ -1,41 +1,41 @@
-# Duel au temps égal — small_res8_64 contre nano_ib48
+# Equal-time match — small_res8_64 vs nano_ib48
 
-**Date** : 3 décembre 2026, 07 h 29 – 09 h 09 UTC
-**Protocole** : 200 parties, 1 000 ms par coup pour les deux moteurs, 100 ouvertures jouées
-deux fois avec couleurs inversées, 3 parties en parallèle, priorité basse.
-**Conditions** : VPS 4 vCPU, même binaire, même temps, réseaux différents.
+**Date:** 3 December 2026, 07:29–09:09 UTC
+**Protocol:** 200 games, 1,000 ms per move for both engines, 100 openings played twice with
+colors reversed, 3 games in parallel, low priority.
+**Conditions:** 4-vCPU VPS, same binary, same time, different networks.
 
-## Résultat
+## Result
 
-| | nano_ib48 (référence) | small_res8_64 (candidat) |
+| | nano_ib48 (reference) | small_res8_64 (candidate) |
 | :--- | ---: | ---: |
-| Score | 34,0 % | **66,0 %** (IC95 : 60,0 – 72,0) |
-| Victoires / nulles / défaites | 53 / 30 / 117 | **117 / 30 / 53** |
-| Écart Elo | — | **+115** (IC95 : +70 à +164) |
-| Nœuds par coup (médiane) | 301 | 168 |
-| Latence par position | 0,43 ms | 1,26 ms |
+| Score | 34.0% | **66.0%** (95% CI: 60.0–72.0) |
+| Wins / draws / losses | 53 / 30 / 117 | **117 / 30 / 53** |
+| Elo difference | — | **+115** (95% CI: +70 to +164) |
+| Nodes per move (median) | 301 | 168 |
+| Latency per position | 0.43 ms | 1.26 ms |
 
-Le candidat gagne **en cherchant 1,8 fois moins de nœuds** : à temps égal, la qualité de
-l'évaluation compense largement son coût par position.
+The candidate wins **while searching 1.8× fewer nodes**: at equal time, evaluation quality
+more than offsets its per-position cost.
 
-## Détail par couleur
+## Breakdown by color
 
-- Candidat avec les Blancs : 75 V / 9 N / 16 D → **79,5 %**
-- Candidat avec les Noirs : 42 V / 21 N / 37 D → **52,5 %**
+- Candidate as White: 75 W / 9 D / 16 L → **79.5%**
+- Candidate as Black: 42 W / 21 D / 37 L → **52.5%**
 
-L'écart entre couleurs (27 points) est net : le réseau exploite l'initiative quand il l'a,
-mais ne domine pas avec les Noirs.
+The 27-point gap between colors is clear: the network exploits the initiative when it has it,
+but does not dominate as Black.
 
-## Autres observations
+## Other observations
 
-- 170 parties sur 200 décisives (85 %), longueur moyenne 110 demi-coups (max 297).
-- Une seule nulle courte — pas de problème de répétition ou de table.
-- L'intervalle de confiance ne recoupe plus l'égalité à partir de la partie 23.
+- 170 of 200 games decisive (85%), average length 110 plies (max 297).
+- A single short draw — no repetition or tablebase issue.
+- The confidence interval no longer includes 50% from game 23 onward.
 
-## Graphiques
+## Figures
 
-- `1_score_cumule.png` — score cumulé et intervalle de confiance.
-- `2_bilan.png` — victoires/nulles/défaites et score par couleur.
-- `3_noeuds.png` — nœuds par coup à temps égal et distribution des profondeurs.
+- `1_score_cumule.png` — cumulative score and confidence interval.
+- `2_bilan.png` — wins/draws/losses and score by color.
+- `3_noeuds.png` — nodes per move at equal time and depth distribution.
 
-Données brutes : `docs/mesures/duel_small_vs_nano.json`.
+Raw data: `docs/mesures/duel_small_vs_nano.json`.

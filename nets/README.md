@@ -1,33 +1,32 @@
-# Réseaux
+# Networks
 
-Trois générations cohabitent dans ce dossier. Une seule est active : la v3.
+Three generations coexist in this folder. Only v3 is active.
 
-## v1 — Keras, 12 plans (historique)
+## v1 — Keras, 12 planes (legacy)
 
-`v1/N1_6x64`, `v1/N1_10x64`, `v1/N1_12x128`, `v1/N1_15x256` : les premiers réseaux,
-entraînés sous Keras et exportés en fp32, fp16 et int8. Le moteur actuel attend 17 plans,
-ces réseaux ne sont donc plus chargeables par `src/engine`. Conservés pour l'histoire des
-mesures ; le fp32 de `N1_6x64` est un pointeur LFS incomplet (132 octets), utiliser fp16
-ou int8 si l'on veut rejouer un bench.
+`v1/N1_6x64`, `v1/N1_10x64`, `v1/N1_12x128`, `v1/N1_15x256`: the first networks, trained in
+Keras and exported to fp32, fp16 and int8. The current engine expects 17 planes, so these
+networks can no longer be loaded by `src/engine`. Kept for the record; the fp32 export of
+`N1_6x64` is an incomplete LFS pointer (132 bytes) — use fp16 or int8 to replay a benchmark.
 
-## v2 — PyTorch, 17 plans (historique)
+## v2 — PyTorch, 17 planes (legacy)
 
-`v2/nano_fp32.onnx`, `v2/nano_full_fp32.onnx`, `v2/small_fp32.onnx` et
-`v2/run_full/` (checkpoints et historiques). La génération nano v2, remplacée par la v3.
-Conservée pour comparaison ; ne pas réutiliser pour un nouveau run.
+`v2/nano_fp32.onnx`, `v2/nano_full_fp32.onnx`, `v2/small_fp32.onnx` and `v2/run_full/`
+(checkpoints and histories). The nano v2 generation, superseded by v3. Kept for comparison;
+do not reuse for a new run.
 
-## v3 — PyTorch, 17 plans (génération active)
+## v3 — PyTorch, 17 planes (active)
 
-| fichier | rôle | taille |
+| File | Role | Size |
 | :--- | :--- | ---: |
-| `nano_ib48.onnx` | nano v3, référence de vitesse | 0,5 Mo |
-| `nano_ib48_40m.onnx` | nano v3, 40 M de positions | 0,5 Mo |
-| `nano_ib48_soup.onnx` + `.pt` | moyenne de poids best/last (α = 0,5) | 0,5 Mo |
-| `small_res3_40m.onnx` | criblage small v3 | 0,8 Mo |
-| `medium_m_res12_64.onnx` | palier medium, non adopté | 4,0 Mo |
-| `large_l_hyb_8res_2att_192_best.onnx` | palier large hors ligne, meilleur top-1 externe (53,35 %) | 26,1 Mo |
-| `run_clean/` | checkpoints et historique du nano v3 | — |
+| `nano_ib48.onnx` | nano v3, speed reference | 0.5 MB |
+| `nano_ib48_40m.onnx` | nano v3, 40 M positions | 0.5 MB |
+| `nano_ib48_soup.onnx` + `.pt` | best/last weight soup (α = 0.5) | 0.5 MB |
+| `small_res3_40m.onnx` | small v3 screening | 0.8 MB |
+| `medium_m_res12_64.onnx` | medium tier, not adopted | 4.0 MB |
+| `large_l_hyb_8res_2att_192_best.onnx` | large offline tier, best external top-1 (53.35%) | 26.1 MB |
+| `run_clean/` | nano v3 checkpoints and history | — |
 
-Le réseau **déployé** n'est pas dans ce dossier : c'est
+The **deployed** network is not in this folder: it is
 `docs/mesures/run_small_res8_64/small_res8_64_best.onnx`
-(md5 `43d3ddb9b3503afd4c9df63043d788f7`), copié en `default-net.onnx` dans la stack du bot.
+(md5 `43d3ddb9b3503afd4c9df63043d788f7`), copied to `default-net.onnx` in the bot stack.
