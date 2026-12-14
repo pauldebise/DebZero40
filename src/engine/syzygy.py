@@ -209,12 +209,18 @@ class SyzygyProbe:
         """Meilleur coup exact si la position tient dans les tables DTZ.
 
         Classement pratique :
-          * rang 3 : victoire franche (mat immédiat, puis DTZ minimal) ;
+          * rang 3 : victoire franche (mat immédiat prioritaire, puis distance
+            minimale au prochain coup de remise à zéro du compteur des 50 coups) ;
           * rang 2 : victoire maudite (`dtz < -100` côté adverse, ou gain bloqué
             par les 50 coups) — préférable à une nulle en pratique ;
           * rang 1 : nulle théorique ;
           * rang 0.5 : défaite bénie (`dtz > 100` côté adverse) ;
           * rang 0 : défaite (DTZ maximal pour résister le plus longtemps).
+
+        Classer sur `-abs(dtz)` seul est faux car un coup de remise à zéro
+        (pion, capture, promotion) repart d'un compteur nul avec une nouvelle
+        DTZ plus grande en valeur absolue, ce qui pénalise la conversion au
+        profit de coups d'attente.
 
         Un coup qui répète (`is_repetition(2)` ou `can_claim_threefold_repetition`)
         est pénalisé dans les positions gagnantes et nulles. Renvoie None si les
@@ -236,7 +242,7 @@ class SyzygyProbe:
             board.push(move)
             try:
                 if board.is_checkmate():
-                    score = (3, 1, 0, 1)
+                    score = (3, 1, 0, 1, 0)
                 elif board.is_stalemate() or board.is_insufficient_material():
                     score = (1, 1, 0, 0)
                 else:
@@ -251,11 +257,14 @@ class SyzygyProbe:
                     # `dtz` est du point de vue de l'adversaire.
                     our_wdl = -wdl_from_dtz(dtz, board.halfmove_clock)
                     reset_clock = 1 if board.halfmove_clock == 0 else 0
+                    # Distance au prochain coup de remise à zéro : 1 si le coup remet le compteur
+                    # à zéro, sinon 1 + |DTZ| adverse.
+                    dist = 1 + (0 if reset_clock else abs(dtz))
                     if our_wdl > 0:
-                        score = (3, non_rep, -abs(dtz), reset_clock)
+                        score = (3, non_rep, -dist, reset_clock, -abs(dtz))
                     elif our_wdl == 0:
                         if dtz < 0:
-                            score = (2, non_rep, -abs(dtz), reset_clock)
+                            score = (2, non_rep, -dist, reset_clock, -abs(dtz))
                         elif dtz == 0:
                             score = (1, non_rep, 1, 0)
                         else:

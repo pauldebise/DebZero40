@@ -165,6 +165,83 @@ def test_best_move_cursed_win_over_draw_and_blessed_over_loss(probe: SyzygyProbe
     assert probe.probe_dtz(b_cursed) < -100
 
 
+@skip_no_syzygy
+def test_best_move_prend_la_remise_a_zero_quand_elle_gagne(probe: SyzygyProbe):
+    cas = [
+        ("8/3K1P2/8/8/8/8/5k2/8 w - - 88 148", "f7f8q"),
+        ("8/8/8/1p3Q2/2q5/1k4K1/8/8 b - - 29 62", "b5b4"),
+    ]
+    for fen, attendu in cas:
+        board = chess.Board(fen)
+        mv = probe.best_move(board)
+        assert mv is not None
+        assert mv in board.legal_moves
+        assert mv.uci() == attendu
+        board.push(mv)
+        assert board.is_checkmate() or board.halfmove_clock == 0
+        if not board.is_checkmate():
+            dtz = probe.probe_dtz(board)
+            assert dtz is not None
+            assert -wdl_from_dtz(dtz, board.halfmove_clock) == 2
+
+
+@skip_no_syzygy
+def test_best_move_garde_le_mat_immediat(probe: SyzygyProbe):
+    board = chess.Board("7k/4P3/5K2/8/8/8/6Q1/8 w - - 0 1")
+    mv = probe.best_move(board)
+    assert mv is not None
+    assert mv.uci() == "g2g7"
+    board.push(mv)
+    assert board.is_checkmate()
+
+
+@skip_no_syzygy
+def test_best_move_sans_remise_a_zero_disponible(probe: SyzygyProbe):
+    board = chess.Board("8/8/8/1p6/2q5/6K1/8/k2Q4 b - - 49 72")
+    mv = probe.best_move(board)
+    assert mv is not None
+    assert mv in board.legal_moves
+    assert mv.uci() == "a1b2"
+    board.push(mv)
+    dtz = probe.probe_dtz(board)
+    assert dtz is not None
+    assert -wdl_from_dtz(dtz, board.halfmove_clock) == 2
+
+
+@skip_no_syzygy
+def test_best_move_ne_degrade_pas_le_wdl(probe: SyzygyProbe):
+    fens = [
+        "8/2P5/8/8/8/4K3/1Q6/4k2r w - - 0 1",          # KQPvKR
+        "7k/8/8/3pP3/8/8/8/K7 w - d6 0 1",              # en passant
+        "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",               # KQvK
+        "7k/8/8/3Q4/8/8/1r6/K7 w - - 0 1",              # KQvKR
+        "8/3K1P2/8/8/8/8/5k2/8 w - - 88 148",           # promotion f7
+        "8/8/8/1p3Q2/2q5/1k4K1/8/8 b - - 29 62",        # poussée b5b4
+        "8/8/8/1p6/2q5/6K1/8/k2Q4 b - - 49 72",         # échec sans remise à zéro
+        "7k/4P3/5K2/8/8/8/6Q1/8 w - - 0 1",             # mat en 1 + promotion
+    ]
+    for fen in fens:
+        board = chess.Board(fen)
+        wdl_avant = probe.probe_wdl(board)
+        dtz_avant = probe.probe_dtz(board)
+        assert wdl_avant == 2
+        assert dtz_avant is not None
+        assert wdl_from_dtz(dtz_avant, board.halfmove_clock) == 2
+
+        mv = probe.best_move(board)
+        assert mv is not None
+        assert mv in board.legal_moves
+        board.push(mv)
+        if board.is_checkmate():
+            continue
+
+        wdl_apres = probe.probe_wdl(board)
+        dtz_apres = probe.probe_dtz(board)
+        assert wdl_apres is not None and -wdl_apres >= wdl_avant
+        assert dtz_apres is not None
+        assert -wdl_from_dtz(dtz_apres, board.halfmove_clock) >= 2
+
+
 # ------------------------------------------------------- WDL seules / absent
 @skip_no_syzygy
 def test_wdl_only_symlinks(tmp_path: Path):
