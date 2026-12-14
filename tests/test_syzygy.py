@@ -242,6 +242,89 @@ def test_best_move_ne_degrade_pas_le_wdl(probe: SyzygyProbe):
         assert -wdl_from_dtz(dtz_apres, board.halfmove_clock) >= 2
 
 
+@skip_no_syzygy
+def test_best_move_takes_threefold_repetition_in_losing_position(probe: SyzygyProbe):
+    board = chess.Board("5k2/8/4K3/8/8/8/Q7/8 b - - 0 1")
+    for uci in ("f8e8", "a2b2", "e8f8", "b2a2") * 2:
+        board.push_uci(uci)
+    mv = probe.best_move(board)
+    assert mv is not None
+    assert mv.uci() == "f8e8"
+    board.push(mv)
+    assert board.is_repetition(3)
+
+
+@skip_no_syzygy
+def test_best_move_avoids_threefold_repetition_in_winning_position(probe: SyzygyProbe):
+    board = chess.Board("7k/8/8/5K2/8/8/1R6/8 w - - 87 50")
+    for uci in ("f5g6", "h8g8", "g6f5", "g8h8") * 2:
+        board.push_uci(uci)
+    assert board.fen() == "7k/8/8/5K2/8/8/1R6/8 w - - 95 54"
+    mv = probe.best_move(board)
+    assert mv is not None
+    assert mv.uci() != "f5g6"
+    board.push(mv)
+    assert not board.is_repetition(3)
+
+
+@skip_no_syzygy
+def test_best_move_prefers_immediate_draw_over_continuing(probe: SyzygyProbe):
+    # Matériel insuffisant immédiat par capture
+    b_insuff = chess.Board("7k/8/8/8/8/2n5/1K6/7B w - - 0 1")
+    mv = probe.best_move(b_insuff)
+    assert mv is not None
+    assert mv.uci() == "b2c3"
+    b_insuff.push(mv)
+    assert b_insuff.is_insufficient_material()
+
+    # Règle des 50 coups en position perdante à hc=99 (évite la poussée perdante)
+    b_fifty = chess.Board("8/8/8/2q5/8/5k2/P7/1K6 w - - 99 100")
+    mv_fifty = probe.best_move(b_fifty)
+    assert mv_fifty is not None
+    assert mv_fifty in b_fifty.legal_moves
+    b_fifty.push(mv_fifty)
+    assert b_fifty.halfmove_clock >= 100
+
+
+@skip_no_syzygy
+def test_cold_heavy_separates_wdl_and_dtz(probe: SyzygyProbe):
+    # KQPvKR sans pion en 7e : WDL seul ne chauffe pas DTZ
+    board = chess.Board("8/8/2P5/8/8/4K3/1Q6/4k2r w - - 0 1")
+    assert probe.is_cold_heavy(board, need_dtz=False) is True
+    assert probe.is_cold_heavy(board, need_dtz=True) is True
+
+    assert probe.probe_wdl(board) is not None
+    assert probe.is_cold_heavy(board, need_dtz=False) is False
+    assert probe.is_cold_heavy(board, need_dtz=True) is True
+
+    assert probe.probe_dtz(board) is not None
+    assert probe.is_cold_heavy(board, need_dtz=True) is False
+
+    # <= 4 pièces et > 5 pièces restent toujours False
+    assert probe.is_cold_heavy(chess.Board("7k/8/8/3Q4/8/8/1r6/K7 w - - 0 1"), need_dtz=True) is False
+    assert probe.is_cold_heavy(chess.Board(), need_dtz=True) is False
+
+
+@skip_no_syzygy
+def test_cold_heavy_requires_warm_promotion_tables(probe: SyzygyProbe):
+    b_white = chess.Board("8/2P5/8/8/8/4K3/1Q6/4k2r w - - 0 1")
+    assert probe.probe_dtz(b_white) is not None
+    assert probe.is_cold_heavy(b_white, need_dtz=True) is True
+    assert probe.best_move(b_white) is not None
+    assert probe.is_cold_heavy(b_white, need_dtz=True) is False
+
+    # Vérification symétrique sur pion noir en 2e avec un SyzygyProbe frais
+    fresh = SyzygyProbe(SYZYGY_DIR)
+    try:
+        b_black = chess.Board("4K2R/1q6/4k3/8/8/8/2p5/8 b - - 0 1")
+        assert fresh.probe_dtz(b_black) is not None
+        assert fresh.is_cold_heavy(b_black, need_dtz=True) is True
+        assert fresh.best_move(b_black) is not None
+        assert fresh.is_cold_heavy(b_black, need_dtz=True) is False
+    finally:
+        fresh.close()
+
+
 # ------------------------------------------------------- WDL seules / absent
 @skip_no_syzygy
 def test_wdl_only_symlinks(tmp_path: Path):

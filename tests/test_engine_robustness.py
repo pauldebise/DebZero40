@@ -1,5 +1,11 @@
 """Tests de robustesse du moteur : cas limites qui font perdre une partie si mal gérés."""
-import sys, os, subprocess, chess
+import os
+import subprocess
+import sys
+import threading
+import time
+
+import chess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -81,6 +87,91 @@ def test_settings_keep_working():
     assert p.stdout.count("readyok") >= 2, p.stdout[-500:]
     assert "bestmove" in p.stdout, p.stdout[-500:]
     print("   setoption + isready + go OK")
+
+
+def test_go_ponder_mate_in_one_defers_bestmove():
+    """`go ponder` sur mat en 1 diffère `bestmove` jusqu'à `ponderhit` ou `stop`."""
+    mate_fen = "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1"
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "src.engine.uci"],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONPATH": ROOT},
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        bufsize=1,
+    )
+    lines: list[str] = []
+    lock = threading.Lock()
+
+    def _reader():
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            with lock:
+                lines.append(line.rstrip("\r\n"))
+
+    threading.Thread(target=_reader, daemon=True).start()
+
+    def snapshot() -> list[str]:
+        with lock:
+            return list(lines)
+
+    def clear_lines() -> None:
+        with lock:
+            lines.clear()
+
+    def wait_line(pred, timeout: float = 10.0) -> str | None:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            for line in snapshot():
+                if pred(line):
+                    return line
+            time.sleep(0.01)
+        return None
+
+    def send(cmd: str) -> None:
+        assert proc.stdin is not None
+        proc.stdin.write(cmd + "\n")
+        proc.stdin.flush()
+
+    try:
+        send("uci")
+        assert wait_line(lambda l: l == "uciok") is not None
+        send("isready")
+        assert wait_line(lambda l: l == "readyok") is not None
+
+        # 1) go ponder -> attente 0,4 s sans bestmove -> ponderhit -> bestmove e1e8
+        clear_lines()
+        send(f"position fen {mate_fen}")
+        send("go ponder wtime 60000 btime 60000")
+        time.sleep(0.4)
+        snap = snapshot()
+        assert not any(l.startswith("bestmove") for l in snap), f"bestmove prématuré: {snap}"
+        send("ponderhit")
+        bm = wait_line(lambda l: l.startswith("bestmove"))
+        assert bm is not None
+        assert bm.split()[1] == "e1e8", f"attendu bestmove e1e8, obtenu: {bm}"
+
+        # 2) go ponder -> attente 0,4 s sans bestmove -> stop -> bestmove e1e8
+        clear_lines()
+        send(f"position fen {mate_fen}")
+        send("go ponder wtime 60000 btime 60000")
+        time.sleep(0.4)
+        snap = snapshot()
+        assert not any(l.startswith("bestmove") for l in snap), f"bestmove prématuré: {snap}"
+        send("stop")
+        bm = wait_line(lambda l: l.startswith("bestmove"))
+        assert bm is not None
+        assert bm.split()[1] == "e1e8", f"attendu bestmove e1e8, obtenu: {bm}"
+
+        send("quit")
+        rc = proc.wait(timeout=10)
+        assert rc == 0
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait(timeout=5)
 
 
 if __name__ == "__main__":

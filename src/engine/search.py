@@ -147,6 +147,10 @@ class Search:
         self.tb_hits = 0
         self.syzygy_path = syzygy_path
         self._pending_ponder_move: Optional[chess.Move] = None
+        self._pending_is_tb: bool = False
+        self._root_turn: Optional[bool] = None
+        self._deferred: bool = False
+        self._state_lock = threading.Lock()
 
     # ---------------------------------------------------------------- syzygy
     def _tb_value(self, board: chess.Board):
@@ -158,7 +162,7 @@ class Search:
         if (
             not self.budget.is_pondering
             and self.budget.allocated_time < 0.20
-            and self.probe.is_cold_heavy(board)
+            and self.probe.is_cold_heavy(board, need_dtz=board.halfmove_clock > 0)
         ):
             return None
         value = self.probe.value(board)
@@ -181,7 +185,10 @@ class Search:
 
     def close(self):
         self.stop_search()
-        self._pending_ponder_move = None
+        with self._state_lock:
+            self._pending_ponder_move = None
+            self._pending_is_tb = False
+            self._deferred = False
         if self.probe is not None:
             self.probe.close()
             self.probe = None
@@ -227,11 +234,17 @@ class Search:
                 return
 
             # Mate immédiat : inutile de lancer un arbre.
-            for move in board.legal_moves:
-                board.push(move)
-                is_mate = board.is_checkmate()
-                board.pop()
+            local_board = board.copy(stack=False)
+            for move in local_board.legal_moves:
+                local_board.push(move)
+                is_mate = local_board.is_checkmate()
+                local_board.pop()
                 if is_mate:
+                    with self._state_lock:
+                        if self._deferred:
+                            self._pending_ponder_move = move
+                            self._pending_is_tb = False
+                            return
                     self._emit(move, None)
                     return
 
@@ -291,6 +304,11 @@ class Search:
         is_ponder = bool(params.get("ponder"))
         is_infinite = bool(params.get("infinite"))
         deferred = is_ponder or is_infinite
+        with self._state_lock:
+            self._root_turn = board.turn
+            self._deferred = deferred
+            self._pending_ponder_move = None
+            self._pending_is_tb = False
         self.budget.is_pondering = is_ponder
         self.budget.timer_start = perf_counter()
         # Horloge du dernier `go` : indispensable au ponderhit, où le `go` d'origine
@@ -305,12 +323,14 @@ class Search:
         # 136–173 ms ; sous 200 ms de budget, on laisse le MCTS jouer. Les
         # tables 3-4 pièces sont assez petites pour être sondées à froid, et
         # une table déjà chargée coûte ~1 ms même en zeitnot.
-        heavy = self.probe is not None and self.probe.is_cold_heavy(self.board)
+        heavy = self.probe is not None and self.probe.is_cold_heavy(self.board, need_dtz=True)
         if deferred or not heavy or self.budget.allocated_time >= 0.20:
             tb = self.syzygy_move(self.board)
             if tb is not None:
                 if deferred:
-                    self._pending_ponder_move = tb
+                    with self._state_lock:
+                        self._pending_ponder_move = tb
+                        self._pending_is_tb = True
                     return
                 self._emit_tb_root(tb)
                 return
@@ -320,24 +340,41 @@ class Search:
         self.thread.start()
 
     def stop_search(self, emit_pending: bool = False):
-        pending = self._pending_ponder_move
-        self._pending_ponder_move = None
-        if pending is not None and emit_pending:
-            self.budget.is_pondering = False
-            self._emit_tb_root(pending)
         if self.thread is not None and self.thread.is_alive():
             self.stop_event.set()
             self.thread.join()
+        with self._state_lock:
+            pending = self._pending_ponder_move
+            is_tb = self._pending_is_tb
+            self._pending_ponder_move = None
+            self._pending_is_tb = False
+            self._deferred = False
+        if pending is not None and emit_pending:
+            self.budget.is_pondering = False
+            if is_tb:
+                self._emit_tb_root(pending)
+            else:
+                self._emit(pending, None)
 
     def ponderhit(self):
-        if self._pending_ponder_move is not None:
+        with self._state_lock:
             move = self._pending_ponder_move
-            self._pending_ponder_move = None
+            is_tb = self._pending_is_tb
+            if move is not None:
+                self._pending_ponder_move = None
+                self._pending_is_tb = False
+                self._deferred = False
+            else:
+                if not self.budget.is_pondering:
+                    return
+                self._deferred = False
+        if move is not None:
             self.budget.is_pondering = False
             self.budget.timer_start = perf_counter()
-            self._emit_tb_root(move)
-            return
-        if not self.budget.is_pondering:
+            if is_tb:
+                self._emit_tb_root(move)
+            else:
+                self._emit(move, None)
             return
         self.budget.is_pondering = False
         self.budget.timer_start = perf_counter()
@@ -348,10 +385,12 @@ class Search:
         for key in ("wtime", "btime"):
             if params.get(key) is not None:
                 params[key] = max(params[key] - self.PONDERHIT_LATENCY_MS, 1)
-        board = self.board
-        if board is None:
+        turn = self._root_turn
+        if turn is None and self.board is not None:
+            turn = self.board.turn
+        if turn is None:
             self.budget.allocated_time = self.budget.MIN_MOVE_TIME
             return
         self.budget.allocated_time = max(
-            self.budget.allocate(params, board.turn), self.budget.MIN_MOVE_TIME
+            self.budget.allocate(params, turn), self.budget.MIN_MOVE_TIME
         )

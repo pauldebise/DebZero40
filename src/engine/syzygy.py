@@ -43,6 +43,29 @@ def _table_pieces(name: str) -> int:
     return len(name.replace("v", ""))
 
 
+_PIECE_ORDER = "KQRBNP"
+_PIECE_INDEX = {c: i for i, c in enumerate(_PIECE_ORDER)}
+
+
+def _canonical_key(w_side: str, b_side: str) -> str:
+    """Clé symétrique d'un matériel (KQPvKR == KRvKQP)."""
+    return min(f"{w_side}v{b_side}", f"{b_side}v{w_side}")
+
+
+def _material_key(board: chess.Board) -> str:
+    """Clé canonique de matériel de la position."""
+    w_side, b_side = chess.syzygy.calc_key(board).split("v")
+    return _canonical_key(w_side, b_side)
+
+
+def _promo_side(side: str, promo_char: str) -> str:
+    """Remplace un pion de `side` par `promo_char` en préservant l'ordre KQRBNP."""
+    base = side[:-1] if side.endswith("P") else side.replace("P", "", 1)
+    pieces = list(base) + [promo_char]
+    pieces.sort(key=_PIECE_INDEX.__getitem__)
+    return "".join(pieces)
+
+
 def wdl_from_dtz(dtz: int, halfmove_clock: int) -> int:
     """WDL (-2, 0, 2) réel compte tenu du compteur de 50 coups.
 
@@ -83,7 +106,8 @@ class SyzygyProbe:
         self.max_pieces = min(max_pieces, available) if max_pieces else available
         self._wdl_cache: Dict[tuple, Optional[int]] = {}
         self._dtz_cache: Dict[tuple, Optional[int]] = {}
-        self._warm_materials: set[int] = set()
+        self._warm_wdl: set[str] = set()
+        self._warm_dtz: set[str] = set()
         self.probes = 0
         self.hits = 0
         self._missing_dtz = not self.tablebase.dtz
@@ -106,20 +130,44 @@ class SyzygyProbe:
             f"jusqu'à {self.max_pieces} pièces"
         )
 
-    def is_warm(self, board: chess.Board) -> bool:
-        """Vrai si la table du matériel de la position a déjà été ouverte."""
+    def is_warm(self, board: chess.Board, need_dtz: bool = False) -> bool:
+        """Vrai si la table WDL (ou DTZ si `need_dtz`) du matériel est déjà ouverte."""
+        warm = self._warm_dtz if need_dtz else self._warm_wdl
         try:
-            return chess.syzygy.calc_key(board) in self._warm_materials
+            return _material_key(board) in warm
         except Exception:  # noqa: BLE001
             return False
 
-    def is_cold_heavy(self, board: chess.Board) -> bool:
+    def is_cold_heavy(self, board: chess.Board, need_dtz: bool = False) -> bool:
         """Vrai si la position exige une table 5 pièces pas encore chargée.
 
         Les tables 3-4 pièces sont petites (mmap de quelques ms) ; seules les
-        tables 5 pièces coûtent 100 ms et plus au premier accès.
+        tables 5 pièces coûtent 100 ms et plus au premier accès. Quand `need_dtz`
+        est vrai et qu'un pion du camp au trait est sur la 7e/2e rangée, vérifie
+        aussi que les 4 tables DTZ de promotion sont déjà chaudes.
         """
-        return board.occupied.bit_count() >= 5 and not self.is_warm(board)
+        n = board.occupied.bit_count()
+        if n > self.max_pieces or n < 5:
+            return False
+        warm = self._warm_dtz if need_dtz else self._warm_wdl
+        try:
+            key = chess.syzygy.calc_key(board)
+        except Exception:  # noqa: BLE001
+            return False
+        w_side, b_side = key.split("v")
+        if _canonical_key(w_side, b_side) not in warm:
+            return True
+        if need_dtz:
+            promo_rank = chess.BB_RANK_7 if board.turn == chess.WHITE else chess.BB_RANK_2
+            if board.pawns & board.occupied_co[board.turn] & promo_rank:
+                for promo_char in ("Q", "R", "B", "N"):
+                    if board.turn == chess.WHITE:
+                        pk = _canonical_key(_promo_side(w_side, promo_char), b_side)
+                    else:
+                        pk = _canonical_key(w_side, _promo_side(b_side, promo_char))
+                    if pk not in self._warm_dtz:
+                        return True
+        return False
 
     def close(self) -> None:
         try:
@@ -148,7 +196,7 @@ class SyzygyProbe:
         except (KeyError, OSError, ValueError):
             return None
         self.probes += 1
-        self._warm_materials.add(chess.syzygy.calc_key(board))
+        self._warm_wdl.add(_material_key(board))
         if len(self._wdl_cache) >= MAX_CACHE:
             self._wdl_cache.clear()
         self._wdl_cache[key] = value
@@ -175,7 +223,7 @@ class SyzygyProbe:
         except (KeyError, OSError, ValueError):
             return None
         self.probes += 1
-        self._warm_materials.add(chess.syzygy.calc_key(board))
+        self._warm_dtz.add(_material_key(board))
         if len(self._dtz_cache) >= MAX_CACHE:
             self._dtz_cache.clear()
         self._dtz_cache[key] = value
@@ -213,7 +261,9 @@ class SyzygyProbe:
             minimale au prochain coup de remise à zéro du compteur des 50 coups) ;
           * rang 2 : victoire maudite (`dtz < -100` côté adverse, ou gain bloqué
             par les 50 coups) — préférable à une nulle en pratique ;
-          * rang 1 : nulle théorique ;
+          * rang 1 : nulle (pat/matériel insuffisant `(1, 1, 3, 0)`, nulle
+            immédiate par triple répétition `is_repetition(3)` ou règle des
+            50 coups `(1, 1, 2, 0)`, puis nulle théorique qui continue `(1, non_rep, 1, 0)`) ;
           * rang 0.5 : défaite bénie (`dtz > 100` côté adverse) ;
           * rang 0 : défaite (DTZ maximal pour résister le plus longtemps).
 
@@ -222,9 +272,10 @@ class SyzygyProbe:
         DTZ plus grande en valeur absolue, ce qui pénalise la conversion au
         profit de coups d'attente.
 
-        Un coup qui répète (`is_repetition(2)` ou `can_claim_threefold_repetition`)
-        est pénalisé dans les positions gagnantes et nulles. Renvoie None si les
-        tables DTZ manquent (le MCTS prend alors le relais via `value()`).
+        Un coup qui répète (`is_repetition(2)`) est pénalisé dans les positions
+        gagnantes et les nulles qui continuent (sans appel à
+        `can_claim_threefold_repetition()`). Renvoie None si les tables DTZ
+        manquent (le MCTS prend alors le relais via `value()`).
         """
         if not self.usable or self._missing_dtz or board.occupied.bit_count() > self.max_pieces:
             return None
@@ -244,14 +295,20 @@ class SyzygyProbe:
                 if board.is_checkmate():
                     score = (3, 1, 0, 1, 0)
                 elif board.is_stalemate() or board.is_insufficient_material():
-                    score = (1, 1, 0, 0)
+                    score = (1, 1, 3, 0)
+                elif (
+                    (board.halfmove_clock >= 4 and len(board.move_stack) >= 4 and board.is_repetition(3))
+                    or board.halfmove_clock >= FIFTY_MOVE_PLIES
+                ):
+                    score = (1, 1, 2, 0)
                 else:
                     dtz = self.probe_dtz(board)
                     if dtz is None:
                         return None
                     is_rep = (
-                        (board.halfmove_clock >= 2 and len(board.move_stack) >= 2 and board.is_repetition(2))
-                        or (board.halfmove_clock >= 4 and len(board.move_stack) >= 4 and board.can_claim_threefold_repetition())
+                        board.halfmove_clock >= 2
+                        and len(board.move_stack) >= 2
+                        and board.is_repetition(2)
                     )
                     non_rep = 0 if is_rep else 1
                     # `dtz` est du point de vue de l'adversaire.
